@@ -44,6 +44,12 @@ class Inhoud(unittest.TestCase):
                 plaatsen[sorted(v["opties"], key=len, reverse=True).index(v["opties"][v["goed"]])] += 1
             self.assertLess(max(plaatsen) / len(vragen), grens, f"{naam}: {plaatsen}")
 
+    def test_woordenlijst_en_plan(self):
+        woorden = self.d["woorden"]
+        self.assertEqual(len({w["woord"] for w in woorden}), len(woorden))
+        self.assertTrue(all(1 <= w["les"] <= 24 for w in woorden))
+        self.assertEqual((len(self.d["nummer1"]["criteria"]), len(self.d["nummer1"]["niveaus"])), (6, 5))  # logica.js rekent hierop
+
     def test_vind_de_fout(self):
         for s in self.d["vindfout"]:
             self.assertIn(s["fout"], range(len(s["delen"])))

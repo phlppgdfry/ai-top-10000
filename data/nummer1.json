@@ -1,0 +1,43 @@
+{
+ "arenas": [
+  {"naam": "De beste test in jouw vak", "meet": "Anderen gebruiken je test om modellen te kiezen", "past": "Je kent een vak waarin fouten geld kosten", "start": "20 taken met een zeker antwoord"},
+  {"naam": "Het beste hulpmiddel in een niche", "meet": "Mensen komen terug en betalen", "past": "Je kunt de gebruikers zelf bellen", "start": "5 gesprekken, daarna één werkende stap"},
+  {"naam": "Kaggle", "meet": "Openbare eindrang", "past": "Je houdt van data en veel experimenten", "start": "Een basislijn insturen en een logboek bijhouden"},
+  {"naam": "Open source", "meet": "Aanvaarde bijdragen en vertrouwen van beheerders", "past": "Je gebruikt het project zelf elke week", "start": "Eén echte bug met een test"}
+ ],
+ "criteria": [
+  {"vraag": "Ik ken dit vak van binnenuit", "tip": "Loop eerst een dag mee of werk samen met iemand uit het vak."},
+  {"vraag": "Een fout kost er echt geld of tijd", "tip": "Vraag drie mensen wat hun laatste fout gekost heeft. Hoor je geen bedrag of uren, kies dan iets anders."},
+  {"vraag": "Ik kan binnen 2 weken 10 mensen uit dit vak spreken", "tip": "Maak vandaag een lijst van 10 namen. Lukt dat niet, dan wordt verkopen erg moeilijk."},
+  {"vraag": "Ik kan er 50 testtaken met een zeker antwoord voor maken", "tip": "Maak er eerst 5. Merk je dat vakmensen het oneens zijn, maak de taak dan kleiner."},
+  {"vraag": "Er bestaat nog geen goede openbare test voor", "tip": "Zoek een uur gericht. Bestaat er al één, maak dan een versie voor jouw taal, land of deeltaak."},
+  {"vraag": "Ik wil hier 2 jaar mee bezig zijn", "tip": "Doe een proef van 4 weken voor je ja zegt."}
+ ],
+ "niveaus": [
+  {"naam": "Basis", "eis": "Fase 1 gehaald of vrijgesteld"},
+  {"naam": "Meter", "eis": "20 eigen testtaken"},
+  {"naam": "Bouwer", "eis": "10 echte gebruikers"},
+  {"naam": "Vakgenoot", "eis": "3 aanvaarde bijdragen of 2 Kaggle-wedstrijden"},
+  {"naam": "Referentie", "eis": "50 testtaken, 50 gebruikers en 3 aanvaarde bijdragen"}
+ ],
+ "plan": [
+  {"week": "1", "doe": "Vergelijk 3 niches met de kiezer en kies er één", "af": "Eén zin: ik maak de beste [wat] voor [wie]"},
+  {"week": "2", "doe": "Spreek 5 mensen uit het vak. Vraag naar hun laatste dure fout", "af": "5 verslagjes zonder namen"},
+  {"week": "3 en 4", "doe": "Maak 20 testtaken en laat een vakmens er 5 nakijken", "af": "Testset versie 1, met 6 taken apart"},
+  {"week": "5", "doe": "Test 3 modellen op dezelfde taken", "af": "Tabel met score, kosten en ernstige fouten"},
+  {"week": "6 en 7", "doe": "Los de grootste groep fouten op met de eenvoudigste aanpak", "af": "Voor en na, op de aparte taken"},
+  {"week": "8", "doe": "Laat 3 mensen het gebruiken terwijl jij zwijgt", "af": "Lijst met de plekken waar ze stopten"},
+  {"week": "9", "doe": "Publiceer methode, cijfers en missers", "af": "Openbare pagina met fictieve gegevens"},
+  {"week": "10", "doe": "Vraag 3 vakmensen wat er niet klopt", "af": "3 reacties en een verbeterde versie"},
+  {"week": "11", "doe": "Vraag geld: doe 5 mensen een klein, duidelijk aanbod", "af": "5 antwoorden, ook als het nee is"},
+  {"week": "12", "doe": "Beslis: doorgaan, smaller maken of stoppen", "af": "Een halve pagina met cijfers"}
+ ],
+ "verschil": [
+  {"veel": "Elke nieuwe tool proberen", "beste": "Elk nieuw model op dezelfde eigen taken testen"},
+  {"veel": "Vragen of een antwoord goed is", "beste": "Vooraf vastleggen wat goed is"},
+  {"veel": "Veel projecten starten", "beste": "Eén project laten gebruiken en verbeteren"},
+  {"veel": "Successen tonen", "beste": "Ook missers en grenzen tonen"},
+  {"veel": "Een mening hebben over wat komt", "beste": "Een kans opschrijven en later nakijken"},
+  {"veel": "Alleen werken", "beste": "Elke maand kritiek vragen aan iemand die beter is"}
+ ]
+}

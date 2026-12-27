@@ -34,7 +34,34 @@
     try { return L.controleer(JSON.parse(localStorage.getItem(SLEUTEL))) || L.leeg(); } catch (e) { return L.leeg(); }
   }
   function bewaar() {
+    st.gewijzigd = new Date().toISOString(); plan();
     try { localStorage.setItem(SLEUTEL, JSON.stringify(st)); return true; } catch (e) { meld('Bewaren lukt niet. Sta opslag toe in je browser of maak een back-up.'); return false; }
+  }
+  // ---------- automatisch bewaren op GitHub ----------
+  const SLEUTELPLEK = 'ai-top-10000-sleutel';
+  let wekker, bezig = false, synctekst = '';
+  function koppeling() {
+    try { const repo = localStorage.getItem(COACH), sleutel = localStorage.getItem(SLEUTELPLEK); return repo && sleutel ? { repo, sleutel } : null; } catch (e) { return null; }
+  }
+  const klant = (k) => Sync.maak({ repo: k.repo, sleutel: k.sleutel, logica: L, fetch: (u, o) => fetch(u, o) });
+  function plan() { if (koppeling()) { clearTimeout(wekker); wekker = setTimeout(synchroniseer, 15000); } }
+  function zegSync(t) { synctekst = t; const v = document.getElementById('syncstand'); if (v) v.textContent = t; }
+  async function synchroniseer() {
+    const k = koppeling(); if (!k || bezig) return;
+    clearTimeout(wekker); bezig = true; zegSync('Bezig met bewaren op GitHub.');
+    const voor = Sync.vast(st);
+    try {
+      const nieuw = await klant(k).gelijk(JSON.parse(JSON.stringify(st)), vandaag());
+      const intussen = Sync.vast(st) !== voor;
+      if (Sync.vast(nieuw) !== voor) {
+        st = intussen ? L.voegSamen(st, nieuw) : nieuw;
+        localStorage.setItem(SLEUTEL, JSON.stringify(st));
+        if (/^#?\/?$/.test(location.hash)) teken();
+      }
+      zegSync(`Bewaard op GitHub om ${new Date().toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' })}.`);
+      if (intussen) plan();
+    } catch (e) { zegSync(`Bewaren op GitHub lukte niet. ${e instanceof TypeError ? 'Geen verbinding.' : e.message} Alles staat nog wel in deze browser.`); }
+    bezig = false;
   }
   const actief = () => { st.dagen[vandaag()] = 1; };
   const les = (nr) => D.lessen.find((l) => l.nr === nr);
@@ -50,18 +77,26 @@
     function toon() {
       vak.replaceChildren();
       if (i >= vragen.length) { opties.klaar(uitslag, vak); return; }
-      const v = vragen[i]; let gekozen = null, zeker = null;
+      const v = vragen[i]; let gekozen = null, zeker = null, nagekeken = false;
       const naamA = 'a' + v.id, naamZ = 'z' + v.id;
       const kijk = el('button', { type: 'button', cls: 'knop', disabled: true, onclick: nakijken }, 'Kijk na');
       const antwoorden = hussel(v.opties.map((t, n) => ({ t, n }))).map((o) => el('label', { cls: 'optie' }, el('input', { type: 'radio', name: naamA, onchange: () => { gekozen = o.n; klaar(); } }), el('span', null, o.t)));
       const zekerheid = [[50, 'Gok'], [75, 'Redelijk zeker'], [95, 'Heel zeker']].map(([w, t]) => el('label', { cls: 'pil' }, el('input', { type: 'radio', name: naamZ, onchange: () => { zeker = w; klaar(); } }), el('span', null, t)));
       const klaar = () => { kijk.disabled = gekozen === null || zeker === null; };
       const kop = el('h2', { tabindex: '-1' }, v.vraag);
-      const kaart = el('section', { cls: 'vraag' }, el('p', { cls: 'klein' }, `Vraag ${i + 1} van ${vragen.length}`), kop,
+      const kaart = el('section', { cls: 'vraag' }, el('p', { cls: 'klein' }, `Vraag ${i + 1} van ${vragen.length}`), el('progress', { cls: 'vol', max: String(vragen.length), value: String(i), 'aria-hidden': 'true' }), kop,
         el('fieldset', null, el('legend', null, 'Jouw antwoord'), antwoorden),
-        el('fieldset', { cls: 'rij' }, el('legend', null, 'Hoe zeker ben je?'), zekerheid), kijk);
+        el('fieldset', { cls: 'rij' }, el('legend', null, 'Hoe zeker ben je?'), zekerheid), kijk, el('p', { cls: 'klein toetsen' }, 'Sneller met toetsen: 1 tot 4 voor je antwoord, G, R of H voor je zekerheid, en Enter.'));
+      const toets = (e) => {
+        if (!kaart.isConnected) { document.removeEventListener('keydown', toets); return; }
+        if (e.ctrlKey || e.metaKey || e.altKey || /^(TEXTAREA|SELECT)$/.test(e.target.tagName) || (e.target.tagName === 'INPUT' && e.target.type !== 'radio')) return;
+        const nr = '1234'.indexOf(e.key), z = 'grh'.indexOf(e.key.toLowerCase());
+        const doel = e.key.length !== 1 ? null : nr >= 0 ? antwoorden[nr] : z >= 0 ? zekerheid[z] : null;
+        if (doel && !nagekeken) { e.preventDefault(); doel.querySelector('input').click(); } else if (e.key === 'Enter' && !nagekeken && !kijk.disabled && !/^(A|BUTTON)$/.test(e.target.tagName)) { e.preventDefault(); nakijken(); }
+      };
+      document.addEventListener('keydown', toets);
       function nakijken() {
-        const goed = gekozen === v.goed;
+        nagekeken = true; const goed = gekozen === v.goed;
         uitslag.push({ id: v.id, goed, zeker, fase: v.fase });
         L.verwerk(st, v.id, goed, zeker, vandaag()); actief(); if (opties.tussen) opties.tussen(uitslag); bewaar();
         kaart.querySelectorAll('input').forEach((x) => { x.disabled = true; });
@@ -85,39 +120,51 @@
     }));
   }
 
+  let minuten = 25;
+  /** Zet een voorstel om in titel, uitleg en knop. */
+  function kaartje(v) {
+    if (v.soort === 'instaptest') return v.bij ? ['Maak je instaptest af', `Je was bij vraag ${v.bij + 1} van de 18.`, naar('Ga verder', '#/instaptest', 'knop')] : ['Begin met de instaptest', '18 vragen, zonder AI. Daarna weet je bij welke les je start.', naar('Start de test', '#/instaptest', 'knop')];
+    if (v.soort === 'herhaling') return [v.wacht ? `Herhaal ${meervoud(v.wacht, 'vraag', 'vragen')}` : 'Fris 5 vragen op', v.wacht ? 'Je had ze eerder fout of je gokte. Nu ophalen helpt je om ze te onthouden.' : 'Even ophalen wat je al leerde. Zonder terug te kijken.', naar('Start de herhaling', '#/herhaling', 'knop')];
+    if (v.soort === 'spel') return ['Vind één fout', 'Lees een korte tekst en kies de zin die niet klopt.', naar('Speel een ronde', '#/oefenen', 'knop')];
+    if (v.soort === 'eindbaas') return [`Eindbaas: ${D.bazen[v.nr].titel}`, D.bazen[v.nr].opdracht, naar('Ga de uitdaging aan', `#/eindbaas/${v.nr}`, 'knop')];
+    if (v.soort === 'les') return [`Les ${v.nr}: ${les(v.nr).titel}`, les(v.nr).doel, naar(st.lessen[v.nr] ? 'Ga verder met de les' : 'Open de les', `#/les/${v.nr}`, 'knop')];
+    return ['Alle lessen gehaald', 'Nu telt wat je naar buiten brengt. Werk aan je plan om de beste te worden in één ding.', naar('Open je plan', '#/nummer1', 'knop')];
+  }
+
   function start() {
-    const nu = L.volgende(st, D.lessen.length), wacht = L.klaarVoorHerhaling(st, vandaag()), w = L.week(vandaag());
-    const gedaan = D.lessen.filter((l) => L.gehaald(st, l.nr)).length;
-    let titel, uitleg, actie;
-    if (!st.instap && !gedaan) { titel = 'Begin met de instaptest'; uitleg = '18 vragen, ongeveer 15 minuten, zonder AI. Daarna weet je bij welke les je start.'; actie = naar('Start de test', '#/instaptest', 'knop'); }
-    else if (wacht.length) { titel = `Herhaal eerst ${meervoud(wacht.length, 'vraag', 'vragen')}`; uitleg = 'Je had ze eerder fout of je gokte. Nu ophalen helpt je om ze te onthouden.'; actie = naar('Start de herhaling', '#/herhaling', 'knop'); }
-    else if (nu) { titel = `Les ${nu}: ${les(nu).titel}`; uitleg = les(nu).doel; actie = naar(st.lessen[nu] ? 'Ga verder met de les' : 'Open de les', `#/les/${nu}`, 'knop'); }
-    else { titel = 'Alle lessen gehaald'; uitleg = 'Nu telt wat je naar buiten brengt. Kies je missie voor deze maand.'; actie = naar('Bekijk de missies', '#/route', 'knop'); }
-    const r = L.reeks(st, vandaag()), pauze = st.pauzes.includes(w);
-    const tel = (s) => st.bewijs.filter((b) => b.soort === s).reduce((a, b) => a + b.aantal, 0);
+    const w = L.week(vandaag()), gedaan = D.lessen.filter((l) => L.gehaald(st, l.nr)).length;
+    const doel = el('div', { cls: 'doen', 'aria-live': 'polite' });
+    const toon = () => { const [titel, uitleg, actie] = kaartje(L.voorstel(st, minuten, vandaag(), D.lessen.length)); doel.replaceChildren(el('h1', null, titel), p(uitleg), actie); };
+    const tijd = el('fieldset', { cls: 'keuze' }, el('legend', null, 'Hoeveel tijd heb je nu?'), [[5, '5 min'], [25, '25 min'], [60, '1 uur']].map(([m, t]) => el('label', null, el('input', { type: 'radio', name: 'tijd', checked: m === minuten, onchange: () => { minuten = m; toon(); } }), el('span', null, t))));
+    toon();
+    const r = L.reeks(st, vandaag()), pauze = st.pauzes.includes(w), nu = (new Date().getDay() + 6) % 7;
+    const maandag = L.plus(vandaag(), -nu);
+    const TAKEN = [[[0], 'Maandag', ['Lees de ', naar('radar', '#/radar'), ' en kies hoogstens 3 dingen.']], [[1, 2, 3], 'Dinsdag tot donderdag', ['Eén les en één opdracht. Eerst zelf proberen.']], [[4], 'Vrijdag', ['5 vragen ', naar('herhalen', '#/herhaling'), ', zonder AI.']], [[5, 6], 'Weekend', ['Maak je ', naar('weekverslag', '#/verslag'), ' en kies één taak voor volgende week.']]];
+    const heeft = st.antwoorden.length > 0, niv = L.niveau(st);
     return ['AI Top 10.000', el('div', null,
-      el('section', { cls: 'top' },
-        el('div', null, el('h1', null, titel), p(uitleg), actie),
+      el('section', { cls: 'top' }, el('div', null, tijd, doel),
         el('div', null, route(), el('p', { cls: 'klein' }, `${gedaan} van de ${D.lessen.length} lessen gehaald.`, L.vrijgesteld(st) ? ` Fase 1 tot ${L.vrijgesteld(st)} mag je overslaan.` : ''))),
-      L.backupNodig(st, vandaag()) ? p('Je voortgang staat alleen in deze browser. ', naar('Maak een back-up', '#/instellingen'), '.') : null,
-      el('section', null, el('h2', null, 'Deze week'),
-        el('ol', { cls: 'week' },
-          el('li', null, el('b', null, 'Maandag'), ' Lees de ', naar('radar', '#/radar'), ' en kies hoogstens 3 dingen.'),
-          el('li', null, el('b', null, 'Dinsdag tot donderdag'), ' Eén les, één opdracht. Eerst zelf proberen.'),
-          el('li', null, el('b', null, 'Vrijdag'), ' 5 vragen ', naar('herhalen', '#/herhaling'), ', zonder AI.'),
-          el('li', null, el('b', null, 'Zondag'), ' Maak je ', naar('weekverslag', '#/verslag'), '.')),
-        p(r ? `Je reeks: ${meervoud(r, 'week', 'weken')}. ` : 'Je reeks start zodra je één vraag beantwoordt. ', pauze ? 'Deze week staat op pauze. ' : '', knop(pauze ? 'Haal de pauze weg' : 'Pauzeer deze week', () => { st.pauzes = pauze ? st.pauzes.filter((x) => x !== w) : st.pauzes.concat(w); bewaar(); teken(); }, 'link'))),
-      el('section', null, el('h2', null, 'Wat je kunt'),
-        el('div', { cls: 'tabel' }, el('table', null, el('thead', null, el('tr', null, ['Fase', 'Lessen', 'Vragen juist'].map((t) => el('th', { scope: 'col' }, t)))), el('tbody', null, D.fasen.map((f) => {
-          const n = D.lessen.filter((l) => l.fase === f.nr), k = n.filter((l) => L.gehaald(st, l.nr)).length;
-          const a = st.antwoorden.filter((x) => (x.id[0] === 'L' ? Math.ceil(Number(x.id.slice(1).split('-')[0]) / 4) : Number(x.id.slice(1).split('-')[0])) === f.nr).slice(-20);
-          return el('tr', null, el('th', { scope: 'row' }, f.naam), el('td', null, el('progress', { max: String(n.length), value: String(k), 'aria-label': `${f.naam}: ${k} van ${n.length} lessen` }), ` ${k}/${n.length}`), el('td', null, a.length ? `${a.reduce((s, x) => s + x.g, 0)} van de laatste ${a.length}` : 'nog geen'));
-        }))))),
+      L.backupNodig(st, vandaag()) && !koppeling() ? p('Je voortgang staat alleen in deze browser. ', naar('Maak een back-up of zet automatisch bewaren aan', '#/instellingen'), '.') : null,
       el('section', { cls: 'twee' },
+        el('div', null, el('h2', null, 'Deze week'),
+          el('ol', { cls: 'dagen' }, ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'].map((d, i) => { const aan = !!st.dagen[L.plus(maandag, i)]; return el('li', { cls: `${aan ? 'aan' : ''} ${i === nu ? 'nu' : ''}` }, el('span', { 'aria-hidden': 'true' }, d), el('span', { cls: 'verborgen' }, `${d}: ${aan ? 'geoefend' : 'niet geoefend'}${i === nu ? ', vandaag' : ''}`)); })),
+          el('ol', { cls: 'week' }, TAKEN.map(([dagen, naam, tekst]) => el('li', { cls: dagen.includes(nu) ? 'nu' : '' }, el('b', null, naam, dagen.includes(nu) ? el('span', { cls: 'merkje' }, 'vandaag') : null), el('span', null, tekst)))),
+          p(r ? `Je reeks: ${meervoud(r, 'week', 'weken')}. ` : 'Je reeks start zodra je één vraag beantwoordt. ', pauze ? 'Deze week staat op pauze. ' : '', knop(pauze ? 'Haal de pauze weg' : 'Pauzeer deze week', () => { st.pauzes = pauze ? st.pauzes.filter((x) => x !== w) : st.pauzes.concat(w); bewaar(); teken(); }, 'link'))),
+        el('div', null, el('h2', null, niv ? `Niveau ${niv}: ${D.nummer1.niveaus[niv - 1].naam}` : 'Je weg naar de top'), niv < 5 ? p(`Volgend niveau: ${D.nummer1.niveaus[niv].naam}. Nodig: ${D.nummer1.niveaus[niv].eis.toLowerCase()}.`) : p('Je hebt alle niveaus gehaald. Blijf meten en publiceren.'),
+          st.bewijs.length ? el('ul', { cls: 'kaal' }, [['taken', 'Eigen testtaken', 50], ['gebruikers', 'Echte gebruikers', 10], ['bijdragen', 'Aanvaarde bijdragen', 3], ['kaggle', 'Kaggle-wedstrijden', 2]].map(([s, t, d]) => el('li', null, balk(L.telBewijs(st, s), d, t)))) : p('Commits en likes tellen niet. Wel: testtaken, echte gebruikers en aanvaarde bijdragen.'),
+          el('p', null, naar('Voeg bewijs toe', '#/bewijs'), ' of ', naar('bekijk het plan', '#/nummer1'), '.'))),
+      heeft ? el('section', { cls: 'twee' },
+        el('div', null, el('h2', null, 'Wat je kunt'), el('ul', { cls: 'kaal' }, D.fasen.map((f) => {
+          const a = st.antwoorden.filter((x) => (x.id[0] === 'L' ? Math.ceil(Number(x.id.slice(1).split('-')[0]) / 4) : Number(x.id.slice(1).split('-')[0])) === f.nr).slice(-20);
+          return el('li', null, a.length ? balk(a.reduce((s, x) => s + x.g, 0), a.length, f.naam, 'juist') : el('span', { cls: 'balkkop' }, el('b', null, f.naam), el('span', { cls: 'klein' }, 'nog geen vragen')));
+        }))),
         el('div', null, el('h2', null, 'Ken je je eigen grenzen?'), p('Als je "heel zeker" bent, hoor je bijna altijd juist te zijn.'),
-          el('ul', { cls: 'kaal' }, L.kalibratie(st).map((k) => el('li', null, el('b', null, { 50: 'Gok', 75: 'Redelijk zeker', 95: 'Heel zeker' }[k.zeker]), k.aantal ? `: ${k.juist}% juist (${meervoud(k.aantal, 'vraag', 'vragen')})` : ': nog geen vragen', k.zeker === 95 && k.aantal >= 10 && k.juist < 85 ? '. Je overschat jezelf hier.' : '')))),
-        el('div', null, el('h2', null, 'Bewijs dat telt'), p('Commits en likes tellen hier niet mee.'),
-          el('ul', { cls: 'kaal' }, [['taken', 'Eigen testtaken', 50], ['gebruikers', 'Echte gebruikers', 10], ['bijdragen', 'Aanvaarde bijdragen', 3], ['kaggle', 'Kaggle-wedstrijden', 2]].map(([s, t, d]) => el('li', null, el('b', null, t), `: ${tel(s)} van ${d}`))), naar('Voeg bewijs toe', '#/bewijs'))))];
+          el('ul', { cls: 'kaal' }, L.kalibratie(st).filter((k) => k.aantal).map((k) => el('li', null, balk(k.juist, 100, `${{ 50: 'Gok', 75: 'Redelijk zeker', 95: 'Heel zeker' }[k.zeker]} (${meervoud(k.aantal, 'vraag', 'vragen')})`, '% juist'), k.zeker === 95 && k.aantal >= 10 && k.juist < 85 ? 'Je overschat jezelf hier.' : null))),
+          el('p', null, naar('Oefen met voorspellen', '#/voorspellen')))) : null)];
+  }
+  function balk(waarde, doel, naam, eenheid) {
+    const stand = eenheid === '% juist' ? `${waarde}% juist` : `${waarde} van ${doel}${eenheid ? ' ' + eenheid : ''}`;
+    return el('span', { cls: 'balkkop' }, el('b', null, naam), el('span', { cls: 'klein' }, stand), el('progress', { max: String(doel), value: String(Math.min(waarde, doel)), 'aria-label': `${naam}: ${stand}` }));
   }
 
   function pad() {
@@ -153,9 +200,12 @@
     } });
     quiz.append(p(s.score != null ? `Je beste score: ${s.score} van de 5.` : '5 vragen, zonder AI en zonder terug te kijken.'), knop(s.score != null ? 'Maak de vragen opnieuw' : 'Start de vragen', begin));
     status();
-    return [`Les ${nr}: ${l.titel}`, el('article', { cls: 'les' }, el('p', { cls: 'klein' }, naar(`Fase ${l.fase}: ${fase(l.fase).naam}`, '#/route'), ` · les ${nr} van ${D.lessen.length}`), el('h1', null, l.titel), el('p', { cls: 'doel' }, l.doel), el('div', { cls: 'tekst', html: l.html }),
-      el('section', null, el('h2', null, 'Jouw opdracht'), el('label', { for: 'notitie' }, 'Wat deed je, en wat leerde je? Dit blijft in deze browser.'), notitie, el('label', { cls: 'vink' }, vink, ' Ik heb de opdracht gedaan en eerst zelf geprobeerd')),
-      el('section', null, el('h2', null, 'Test jezelf'), quiz), stand)];
+    const artikel = el('article', { cls: 'les' }, el('p', { cls: 'klein' }, naar(`Fase ${l.fase}: ${fase(l.fase).naam}`, '#/route'), ` · les ${nr} van ${D.lessen.length}`), el('h1', null, l.titel), el('p', { cls: 'doel' }, l.doel), el('div', { cls: 'tekst', html: l.html }),
+      el('section', null, el('h2', null, 'Jouw opdracht'), el('label', { for: 'notitie' }, 'Wat deed je, en wat leerde je? Zet hier geen geheime gegevens.'), notitie, el('label', { cls: 'vink' }, vink, ' Ik heb de opdracht gedaan en eerst zelf geprobeerd')),
+      el('section', null, el('h2', null, 'Test jezelf'), quiz), stand,
+      nr === 1 && !L.open(st, 2) ? null : el('p', { cls: 'verder' }, nr > 1 ? naar(`Vorige: ${les(nr - 1).titel}`, `#/les/${nr - 1}`) : null, nr < D.lessen.length && L.open(st, nr + 1) ? naar(`Volgende: ${les(nr + 1).titel}`, `#/les/${nr + 1}`) : null));
+    const koppen = [...artikel.querySelectorAll('h2')].map((h) => { h.tabIndex = -1; return el('li', null, knop(h.textContent, () => { h.scrollIntoView(); h.focus({ preventScroll: true }); }, 'link')); });
+    return [`Les ${nr}: ${l.titel}`, el('div', { cls: 'metzij' }, artikel, el('nav', { cls: 'zij', 'aria-label': 'In deze les' }, el('b', null, 'In deze les'), el('ol', null, koppen)))];
   }
 
   function instaptest() {
@@ -203,6 +253,7 @@
     }
     toon(false);
     return ['Oefenen', el('div', null, el('h1', null, 'Vind de fout'), p('In elke tekst zit één zin die niet klopt of te ver gaat. Kies die zin.'), vak,
+      el('p', null, naar('Herhaal vragen uit je lessen', '#/herhaling')),
       el('section', null, el('h2', null, 'Code-oefeningen'), p('8 kleine opdrachten in Python, van tokens tot attention. Je computer kijkt ze na, zonder AI en zonder internet.'), el('pre', null, el('code', null, 'git clone https://github.com/phlppgdfry/ai-top-10000\ncd ai-top-10000\npython3 oefen.py        # overzicht\npython3 oefen.py 02     # controleer oefening 2')), p(buiten('Bekijk de oefeningen op GitHub', 'https://github.com/phlppgdfry/ai-top-10000/tree/main/oefeningen'))))];
   }
 
@@ -220,6 +271,91 @@
       radar.items.length ? soorten.map((s) => el('section', null, el('h2', null, s), el('ul', { cls: 'kaal' }, radar.items.filter((i) => i.soort === s).map((i) => el('li', { lang: 'en' }, buiten(i.titel, i.url), el('span', { cls: 'klein', lang: 'nl' }, ` ${i.bron}, ${mooi(i.datum)}`)))))) : p('Deze week was er niets nieuws bij deze bronnen.'),
       el('section', null, el('h2', null, 'Goede bronnen om van te leren'), D.bronnen.map((g) => [el('h3', null, g.groep), el('ul', { cls: 'kaal' }, g.items.map((i) => el('li', null, buiten(i.naam, i.url), el('span', { cls: 'klein' }, ` ${i.van}, fase ${i.fase}`), el('br'), i.waarom)))])))];
   }
+
+  // ---------- hulpmiddelen ----------
+  const HULP = [
+    ['prompts', 'Promptsjablonen', '10 sjablonen en 12 technieken, klaar om te kopiëren.'],
+    ['bouwer', 'Promptbouwer', 'Vul een paar vragen in en krijg een heldere opdracht.'],
+    ['rekenen', 'Rekenhulp', 'Is model A echt beter? Wat kost een geslaagd antwoord?'],
+    ['voorspellen', 'Voorspellen', 'Schrijf op wat je verwacht en kijk later of je gelijk had.'],
+    ['radar', 'Radar', 'Elke maandag nieuwe koppen, plus bronnen om van te leren.'],
+    ['bewijs', 'Bewijs', 'Je testtaken, gebruikers en bijdragen.'],
+    ['verslag', 'Weekverslag', 'Kijk terug en kies één taak voor volgende week.'],
+    ['instellingen', 'Instellingen', 'Automatisch bewaren, back-up en coach.'],
+  ];
+  function hulp() {
+    const uit = el('div', { 'aria-live': 'polite' });
+    const plat = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const kaal = D.lessen.map((l) => ({ l, tekst: plat(`${l.titel} ${l.doel} ${new DOMParser().parseFromString(l.html, 'text/html').body.textContent}`) }));
+    const woord = (w) => el('li', null, el('b', null, w.woord), `: ${w.uitleg} `, L.open(st, w.les) ? naar(`Les ${w.les}`, `#/les/${w.les}`) : el('span', { cls: 'klein' }, `Les ${w.les}`));
+    const zoek = el('input', { id: 'zoek', type: 'search', autocomplete: 'off', oninput: () => {
+      const q = plat(zoek.value.trim()); if (q.length < 2) { uit.replaceChildren(); return; }
+      const w = D.woorden.filter((x) => plat(x.woord + ' ' + x.uitleg).includes(q)).sort((a, b) => plat(b.woord).includes(q) - plat(a.woord).includes(q)).slice(0, 6);
+      const ls = kaal.filter((x) => x.tekst.includes(q)).slice(0, 6), pr = D.prompts.filter((x) => plat(`${x.naam} ${x.wanneer}`).includes(q));
+      uit.replaceChildren(w.length + ls.length + pr.length ? el('ul', { cls: 'kaal gevonden' }, w.map(woord), ls.map(({ l }) => el('li', null, L.open(st, l.nr) ? naar(`Les ${l.nr}: ${l.titel}`, `#/les/${l.nr}`) : [`Les ${l.nr}: ${l.titel} `, el('span', { cls: 'klein' }, 'nog dicht')])), pr.map((x) => el('li', null, naar(`Sjabloon: ${x.naam}`, '#/prompts')))) : p('Niets gevonden. Probeer een korter woord.'));
+    } });
+    return ['Hulpmiddelen', el('div', null, el('h1', null, 'Hulpmiddelen'),
+      el('div', { cls: 'zoek' }, el('label', { for: 'zoek' }, 'Zoek een begrip, les of sjabloon'), zoek, uit),
+      el('ul', { cls: 'hulp' }, HULP.map(([h, t, u]) => el('li', null, naar(t, `#/${h}`), el('span', null, u)))),
+      el('details', null, el('summary', null, el('b', null, 'Woordenlijst'), ` ${D.woorden.length} begrippen in gewone taal`), el('ul', { cls: 'kaal' }, D.woorden.map(woord))))];
+  }
+
+  function bouwer() {
+    const VELDEN = [['resultaat', 'Wat moet er gemaakt worden?', 'Een mail van 100 woorden aan klanten met een late levering', 0], ['wie', 'Voor wie is het?', 'Winkeliers die weinig tijd hebben', 0], ['waarom', 'Waarom heb je het nodig?', 'Ze bellen nu allemaal, en dat kost ons een halve dag', 0], ['materiaal', 'Welk materiaal mag de AI gebruiken?', 'Plak hier je tekst of cijfers, zonder geheime gegevens', 1], ['vorm', 'Welke vorm?', 'Korte alinea\'s, vriendelijk, in het Nederlands', 0], ['grenzen', 'Wat zijn de grenzen?', 'Beloof geen nieuwe leverdatum', 0], ['klaar', 'Wanneer is het klaar?', 'Oorzaak, nieuwe stap en telefoonnummer staan erin', 0]];
+    const w = {}, tekst = el('code'), hint = el('p', { 'aria-live': 'polite' }), kop = knop('Kopieer de prompt', () => kopieer(tekst.textContent));
+    const ververs = () => { const r = L.bouwPrompt(w); tekst.textContent = r.tekst || 'Begin met wat er gemaakt moet worden.'; kop.disabled = !r.tekst; hint.textContent = !r.tekst ? '' : r.mist.length ? `Sterker met: ${r.mist.join(', ')}.` : 'Doel, lezer, reden en controle staan erin. Goed zo.'; };
+    ververs();
+    return ['Promptbouwer', el('div', null, terug(), el('h1', null, 'Promptbouwer'), p('Alleen het eerste veld is nodig. Wat je hier typt, wordt niet bewaard.'),
+      el('div', { cls: 'bouw' }, el('div', { cls: 'formulier' }, VELDEN.map(([k, t, v, groot]) => [el('label', { for: `b-${k}` }, t), el(groot ? 'textarea' : 'input', { id: `b-${k}`, type: groot ? null : 'text', rows: groot ? '4' : null, placeholder: v, autocomplete: 'off', oninput: (e) => { w[k] = e.target.value; ververs(); } })])),
+        el('div', { cls: 'plak' }, el('h2', null, 'Jouw prompt'), el('pre', { tabindex: '0' }, tekst), hint, kop)))];
+  }
+
+  function rekenen() {
+    const getal = (id, label, waarde, ververs, stap) => [el('label', { for: id }, label), el('input', { id, type: 'number', min: '0', step: stap || '1', value: String(waarde), inputmode: 'decimal', oninput: ververs })];
+    const lees = (id) => { const v = document.getElementById(id).value; return v === '' ? NaN : Number(v); };
+    const euro = (x) => x.toLocaleString('nl-BE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 4 });
+    const blok = (titel, uitleg, velden, reken) => { const uit = el('p', { cls: 'uitkomst', 'aria-live': 'polite' }); const ververs = () => { uit.textContent = reken(); }; const s = el('section', { cls: 'formulier' }, el('h2', null, titel), p(uitleg), el('div', { cls: 'velden' }, velden.map((v) => el('div', null, getal(v[0], v[1], v[2], ververs, v[3])))), uit); setTimeout(() => { if (s.isConnected) ververs(); }); return s; };
+    return ['Rekenhulp', el('div', null, terug(), el('h1', null, 'Rekenhulp'),
+      blok('Hoe zeker is een testscore?', 'Een kleine test zegt minder dan je denkt.', [['r-goed', 'Aantal juist', 16], ['r-n', 'Aantal taken', 20]], () => { const r = L.wilson(lees('r-goed'), lees('r-n')); return r ? `Score: ${r.score}%. De echte score ligt waarschijnlijk tussen ${r.laag}% en ${r.hoog}%.` : 'Vul hele getallen in, met niet meer juist dan het aantal taken.'; }),
+      blok('Houdt een agent het vol?', 'Elke stap moet lukken. We nemen aan dat de stappen los van elkaar staan.', [['r-p', 'Kans per stap in %', 95], ['r-k', 'Aantal stappen', 10]], () => { const r = L.keten(lees('r-p'), lees('r-k')); return r === null ? 'Vul een kans van 0 tot 100 en minstens 1 stap in.' : `Kans dat alles lukt: ongeveer ${r}%.${r < 80 ? ' Bouw een controle tussen de stappen.' : ''}`; }),
+      blok('Wat kost een geslaagd antwoord?', 'Een goedkoper model dat vaker faalt, kan duurder zijn. De tijd om fouten te herstellen zit hier niet in.', [['r-ka', 'Model A: prijs per poging', 0.1, 'any'], ['r-pa', 'Model A: geslaagd in %', 50], ['r-kb', 'Model B: prijs per poging', 0.15, 'any'], ['r-pb', 'Model B: geslaagd in %', 90]], () => { const a = L.perSucces(lees('r-ka'), lees('r-pa')), b = L.perSucces(lees('r-kb'), lees('r-pb')); return a === null || b === null ? 'Vul bij allebei een prijs en een percentage boven 0 in.' : `A kost ${euro(a)} per succes en B ${euro(b)}. ${Math.abs(a - b) < 1e-9 ? 'Ze zijn even duur.' : `${a < b ? 'A' : 'B'} is goedkoper.`}`; }))];
+  }
+
+  function voorspellen() {
+    const t = el('input', { id: 'v-t', type: 'text', maxlength: '160', placeholder: 'Mijn test haalt vrijdag minstens 16 van de 20' });
+    const uit = el('output', { for: 'v-k' }, '70%');
+    const k = el('input', { id: 'v-k', type: 'range', min: '0', max: '100', step: '5', value: '70', oninput: () => { uit.textContent = `${k.value}%`; } });
+    const op = el('input', { id: 'v-op', type: 'date', min: vandaag(), value: L.plus(vandaag(), 7) });
+    const b = L.brier(st.voorspellingen), zet = (v, x) => { v.uit = x; actief(); bewaar(); teken(); };
+    const rij = (v) => el('li', null, el('b', null, `${v.kans}%`), ` ${v.t} `, el('span', { cls: 'klein' }, v.uit === null ? `op ${mooi(v.op)}` : v.uit ? 'kwam uit' : 'kwam niet uit'), el('div', { cls: 'knoppen' }, v.uit === null && v.op <= vandaag() ? [knop('Kwam uit', () => zet(v, 1), 'knop licht'), knop('Kwam niet uit', () => zet(v, 0), 'knop licht')] : null, knop('Verwijder', () => { st.voorspellingen = st.voorspellingen.filter((x) => x !== v); bewaar(); teken(); }, 'link')));
+    const open = st.voorspellingen.filter((v) => v.uit === null).sort((x, y) => x.op.localeCompare(y.op)), af = st.voorspellingen.filter((v) => v.uit !== null).reverse();
+    return ['Voorspellen', el('div', null, terug(), el('h1', null, 'Voorspellen'), p('Goed oordelen kun je oefenen. Schrijf vooraf op wat je verwacht en hoe zeker je bent. Kies iets wat je later met ja of nee kunt beantwoorden.'),
+      b ? p(el('b', null, `Je score: ${b.score.toLocaleString('nl-BE', { maximumFractionDigits: 2 })}`), ` over ${meervoud(b.aantal, 'voorspelling', 'voorspellingen')}. Lager is beter: 0 is perfect en 0,25 haal je door altijd 50% te zeggen.`, b.aantal < 10 ? ' Vanaf 10 begint dit iets te zeggen.' : '') : null,
+      el('section', { cls: 'formulier' }, el('label', { for: 'v-t' }, 'Wat verwacht je?'), t, el('label', { for: 'v-k' }, 'Hoe groot is de kans? ', uit), k, el('label', { for: 'v-op' }, 'Wanneer weet je het?'), op,
+        knop('Schrijf op', () => { if (!t.value.trim() || !op.value) { meld('Vul in wat je verwacht en wanneer je het weet.'); return; } st.voorspellingen.push({ t: t.value.trim(), kans: Number(k.value), op: op.value, uit: null }); actief(); bewaar(); teken(); meld('Opgeschreven.'); })),
+      open.length ? el('section', null, el('h2', null, 'Nog open'), el('ul', { cls: 'kaal' }, open.map(rij))) : null,
+      af.length ? el('section', null, el('h2', null, 'Afgelopen'), el('ul', { cls: 'kaal' }, af.map(rij))) : null)];
+  }
+
+  function nummer1() {
+    const N = D.nummer1, niv = L.niveau(st);
+    const tabel = (koppen, rijen) => el('div', { cls: 'tabel', tabindex: '0', role: 'region', 'aria-label': 'Tabel' }, el('table', null, el('thead', null, el('tr', null, koppen.map((k) => el('th', { scope: 'col' }, k)))), el('tbody', null, rijen.map((r) => el('tr', null, r.map((c, i) => (i ? el('td', null, c) : el('th', { scope: 'row' }, c))))))));
+    const naam = el('input', { id: 'n-naam', type: 'text', maxlength: '80', placeholder: 'Schadeclaims bij autotransport' });
+    const punten = N.criteria.map(() => 0), uit = el('p', { cls: 'uitkomst', 'aria-live': 'polite' });
+    const ververs = () => { const r = L.nicheUitslag(punten); uit.textContent = `${r.totaal} van de 12 punten.${r.zwakste === null ? ' Sterker kan niet. Begin.' : ` Zwakste punt: ${N.criteria[r.zwakste].tip}`}`; };
+    ververs();
+    return ['Nummer 1', el('div', null, el('h1', null, 'Word nummer 1 in één ding'),
+      p('Er is geen lijst met "de beste in AI", dus dat kan niemand bewijzen. Wel kun je de beste zijn in iets kleins dat telbaar is. Kies klein genoeg om te winnen en belangrijk genoeg dat iemand ervoor betaalt.'),
+      el('section', null, el('h2', null, 'Waar sta je?'), el('ol', { cls: 'trap' }, N.niveaus.map((x, i) => el('li', { cls: i < niv ? 'af' : i === niv ? 'nu' : '' }, el('b', null, x.naam), el('span', null, x.eis), i < niv ? el('span', { cls: 'merkje' }, 'gehaald') : i === niv ? el('span', { cls: 'merkje' }, 'nu') : null))), p(naar('Voeg bewijs toe', '#/bewijs'), ' om te stijgen.')),
+      el('section', null, el('h2', null, 'Waar kun je winnen?'), el('ul', { cls: 'hulp ruim' }, N.arenas.map((a) => el('li', null, el('h3', null, a.naam), [['Gemeten door', a.meet], ['Past bij jou als', a.past], ['Eerste stap', a.start]].map(([k, v]) => p(el('b', null, `${k}: `), v))))), p('Mijn advies: begin met een test in een vak dat je kent. Daar is kennis van binnenuit je voorsprong, en die koop je niet met een duurder model.')),
+      el('section', { cls: 'formulier' }, el('h2', null, 'Kies je niche'), p('Vergelijk er minstens drie voor je kiest. Wees streng voor jezelf.'), el('label', { for: 'n-naam' }, 'Welk vak of probleem?'), naam,
+        N.criteria.map((c, i) => el('fieldset', { cls: 'keuze breed' }, el('legend', null, c.vraag), ['Nee', 'Beetje', 'Ja'].map((t, w) => el('label', null, el('input', { type: 'radio', name: `n-${i}`, checked: w === 0, onchange: () => { punten[i] = w; ververs(); } }), el('span', null, t))))),
+        uit, knop('Bewaar en vergelijk', () => { if (!naam.value.trim()) { meld('Geef je niche eerst een naam.'); naam.focus(); return; } st.niches.push({ naam: naam.value.trim(), punten: punten.slice() }); actief(); bewaar(); teken(); meld('Niche bewaard.'); document.getElementById('niches').scrollIntoView(); }),
+        el('div', { id: 'niches' }, st.niches.length ? el('ol', { cls: 'kaal' }, st.niches.map((n) => ({ n, r: L.nicheUitslag(n.punten) })).sort((a, b) => b.r.totaal - a.r.totaal).map(({ n, r }) => el('li', null, balk(r.totaal, 12, n.naam, 'punten'), r.zwakste === null ? null : el('span', { cls: 'klein' }, `Zwakste punt: ${N.criteria[r.zwakste].vraag.toLowerCase()}. `), knop('Verwijder', () => { st.niches = st.niches.filter((x) => x !== n); bewaar(); teken(); }, 'link')))) : null)),
+      el('section', null, el('h2', null, 'Je plan voor 12 weken'), p('Reken op ongeveer 4 uur per week. Elke stap eindigt met iets wat je kunt laten zien.'), tabel(['Week', 'Doen', 'Af als'], N.plan.map((x) => [x.week, x.doe, x.af]))),
+      el('section', null, el('h2', null, 'Wat de besten anders doen'), tabel(['Veel mensen', 'De besten'], N.verschil.map((x) => [x.veel, x.beste])), el('p', { cls: 'klein' }, 'Dit is advies uit de lessen en geen formule met garantie.')))];
+  }
+  const terug = () => el('p', { cls: 'klein' }, naar('Hulpmiddelen', '#/hulp'));
 
   function eindbaas(nr) {
     const b = D.bazen[nr]; if (!b) return nietGevonden();
@@ -267,6 +403,26 @@
         repo ? p('GitHub opent met een ingevuld bericht. Klik daar nog zelf op ', el('b', null, 'Create'), '. Pas dan is het verstuurd.') : p('Nog geen coach gekoppeld. Dat doe je bij ', naar('instellingen', '#/instellingen'), '.')))];
   }
 
+  function syncBlok() {
+    const k = koppeling(); let repo = ''; try { repo = localStorage.getItem(COACH) || ''; } catch (e) { /* geen opslag */ }
+    if (k) return el('section', null, el('h2', null, 'Automatisch bewaren staat aan'), p('Je voortgang gaat naar ', el('b', null, k.repo), '. Zet dit ook aan op je andere toestellen, dan lopen ze gelijk.'), el('p', { id: 'syncstand', role: 'status' }, synctekst),
+      el('div', { cls: 'knoppen' }, knop('Bewaar nu', synchroniseer), knop('Zet uit en wis de sleutel', () => { try { localStorage.removeItem(SLEUTELPLEK); } catch (e) { /* geen opslag */ } clearTimeout(wekker); synctekst = ''; teken(); meld('De sleutel is uit deze browser gewist.'); }, 'knop licht')));
+    const veld = el('input', { id: 'sleutel', type: 'password', autocomplete: 'off', placeholder: 'github_pat_…' });
+    const [eigenaar, naam] = repo.split('/');
+    const maak = `https://github.com/settings/personal-access-tokens/new?${new URLSearchParams({ name: 'AI Top 10.000', description: 'Bewaart mijn voortgang in één privé-repo', target_name: eigenaar || '', expires_in: '90', contents: 'write' })}`;
+    const aan = knop('Zet aan', async () => {
+      const s = veld.value.trim();
+      if (!Sync.geldigeSleutel(s)) { meld('Dit is geen beperkte sleutel. Die begint met github_pat_.'); return; }
+      aan.disabled = true;
+      try { await klant({ repo, sleutel: s }).controleer(); localStorage.setItem(SLEUTELPLEK, s); await synchroniseer(); teken(); meld(synctekst); } catch (e) { meld(e instanceof TypeError ? 'Geen verbinding met GitHub.' : e.message); aan.disabled = false; }
+    });
+    return el('section', { cls: 'formulier' }, el('h2', null, 'Automatisch bewaren op GitHub'), p('Zo raak je niets kwijt en werk je verder op je telefoon.'),
+      !repo ? p('Vul eerst hieronder je privé-repo in bij Coach.') : [
+        el('ol', null, el('li', null, buiten('Maak een sleutel op GitHub', maak), '. Naam, duur en rechten zijn al ingevuld.'), el('li', null, 'Kies bij "Repository access" voor "Only select repositories" en dan alleen ', el('b', null, naam), '.'), el('li', null, 'Klik op "Generate token", kopieer de sleutel en plak hem hier.')),
+        el('label', { for: 'sleutel' }, 'Sleutel'), veld, aan,
+        el('p', { cls: 'klein' }, 'De sleutel blijft in deze browser, werkt 90 dagen en opent alleen die ene repo als je stap 2 volgt. Andere sites op hetzelfde webadres (github.io van dezelfde eigenaar) zouden hem kunnen lezen als daar een lek in zit. Doe dit dus alleen op je eigen toestel.')]);
+  }
+
   function instellingen() {
     let repo = ''; try { repo = localStorage.getItem(COACH) || ''; } catch (e) { /* geen opslag */ }
     const veld = el('input', { id: 'coach', type: 'text', placeholder: 'naam/repo', autocomplete: 'off' }); veld.value = repo;
@@ -276,25 +432,27 @@
       st = n; if (bewaar()) { teken(); meld('Je voortgang is teruggezet.'); }
     } });
     let zeker = false;
-    const wis = knop('Wis alles', () => { if (!zeker) { zeker = true; wis.textContent = 'Klik nog eens om echt alles te wissen'; return; } st = L.leeg(); bewaar(); teken(); meld('Alles is gewist.'); }, 'knop licht');
+    const wis = knop('Wis alles', () => { if (!zeker) { zeker = true; wis.textContent = 'Klik nog eens om echt alles te wissen'; return; } st = L.leeg(); try { localStorage.removeItem(SLEUTELPLEK); } catch (e) { /* geen opslag */ } bewaar(); teken(); meld('Alles in deze browser is gewist. Een kopie op GitHub blijft staan.'); }, 'knop licht');
     return ['Instellingen', el('div', null, el('h1', null, 'Back-up en instellingen'),
-      el('section', null, el('h2', null, 'Back-up'), p('Je voortgang staat alleen in deze browser. Wis je de browsergegevens, dan ben je haar kwijt. Maak dus af en toe een back-up, ook om van toestel te wisselen.'), knop('Download back-up', () => { st.backup = vandaag(); bewaar(); const u = URL.createObjectURL(new Blob([JSON.stringify(st)], { type: 'application/json' })); const a = el('a', { href: u, download: `ai-top-10000-${vandaag()}.json` }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); }), el('div', { cls: 'formulier' }, el('label', { for: 'terug' }, 'Zet een back-up terug. Dit vervangt je huidige voortgang.'), bestand)),
-      el('section', { cls: 'formulier' }, el('h2', null, 'Coach'), el('label', { for: 'coach' }, 'Privé-repo op GitHub waar je weekverslag naartoe gaat'), veld, knop('Bewaar', () => { const w = veld.value.trim(); if (w && !zetCoach(w)) { meld('Schrijf het als naam/repo.'); return; } if (!w) { try { localStorage.removeItem(COACH); } catch (e) { /* geen opslag */ } } meld('Bewaard.'); })),
+      el('section', null, el('h2', null, 'Back-up'), p('Wis je de browsergegevens, dan ben je je voortgang kwijt. Zet automatisch bewaren aan of maak af en toe een back-up.'), knop('Download back-up', () => { st.backup = vandaag(); bewaar(); const u = URL.createObjectURL(new Blob([JSON.stringify(st)], { type: 'application/json' })); const a = el('a', { href: u, download: `ai-top-10000-${vandaag()}.json` }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); }), el('div', { cls: 'formulier' }, el('label', { for: 'terug' }, 'Zet een back-up terug. Dit vervangt je huidige voortgang.'), bestand)),
+      syncBlok(),
+      el('section', { cls: 'formulier' }, el('h2', null, 'Coach'), el('label', { for: 'coach' }, 'Privé-repo op GitHub waar je weekverslag naartoe gaat'), veld, knop('Bewaar', () => { const w = veld.value.trim(); if (w && !zetCoach(w)) { meld('Schrijf het als naam/repo.'); return; } if (!w) { try { localStorage.removeItem(COACH); } catch (e) { /* geen opslag */ } } teken(); meld('Bewaard.'); })),
       el('section', null, el('h2', null, 'Opnieuw beginnen'), wis))];
   }
   function zetCoach(w) { if (!/^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9._-]{1,100}$/.test(w)) return false; try { localStorage.setItem(COACH, w); return true; } catch (e) { return false; } }
   const nietGevonden = () => ['Niet gevonden', el('div', null, el('h1', null, 'Deze pagina bestaat niet'), naar('Naar start', '#/', 'knop'))];
 
   // ---------- navigatie ----------
-  const MENU = [['Start', '#/'], ['Route', '#/route'], ['Herhalen', '#/herhaling'], ['Oefenen', '#/oefenen'], ['Prompts', '#/prompts'], ['Radar', '#/radar'], ['Verslag', '#/verslag']];
-  const PAGINAS = { '': start, route: pad, instaptest, herhaling, oefenen, prompts, radar: radarPagina, bewijs, verslag, instellingen, les: lesPagina, eindbaas };
+  const MENU = [['Vandaag', '#/'], ['Route', '#/route'], ['Oefenen', '#/oefenen'], ['Hulp', '#/hulp'], ['Nummer 1', '#/nummer1']];
+  const PAGINAS = { '': start, route: pad, instaptest, herhaling, oefenen, prompts, radar: radarPagina, bewijs, verslag, instellingen, hulp, bouwer, rekenen, voorspellen, nummer1, les: lesPagina, eindbaas };
+  const HOORT = Object.assign({ les: 'route', eindbaas: 'route', instaptest: 'route', herhaling: 'oefenen' }, Object.fromEntries(HULP.map(([h]) => [h, 'hulp'])));
   function teken(focus) {
     const [naam, nr] = location.hash.replace(/^#\/?/, '').split('/');
     const f = Object.prototype.hasOwnProperty.call(PAGINAS, naam) ? PAGINAS[naam] : nietGevonden;
     const [titel, inhoud] = f(Number(nr));
     document.title = titel === 'AI Top 10.000' ? titel : `${titel} | AI Top 10.000`;
     main.replaceChildren(inhoud);
-    const hier = '#/' + (naam === 'les' || naam === 'eindbaas' ? 'route' : naam);
+    const hier = '#/' + (HOORT[naam] || naam);
     document.getElementById('menu').replaceChildren(...MENU.map(([t, h]) => el('a', { href: h, 'aria-current': h === hier ? 'page' : null }, t)));
     if (focus) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
   }
@@ -307,5 +465,7 @@
     window.addEventListener('hashchange', () => teken(true));
     window.addEventListener('storage', (e) => { if (e.key === SLEUTEL) { st = laad(); meld('Je voortgang is in een ander tabblad gewijzigd.'); } });
     teken(false);
+    synchroniseer();
+    document.addEventListener('visibilitychange', () => { if (koppeling()) synchroniseer(); });
   }).catch((e) => { console.error(e); main.replaceChildren(el('h1', null, 'Laden is mislukt'), p('Vernieuw de pagina. Blijft het misgaan, lees de lessen dan op GitHub.')); });
 })();

@@ -94,3 +94,54 @@ test('oude voortgang zonder nieuwe velden blijft geldig, een halve test met romm
   assert.deepEqual(L.controleer(oud).instapBezig, []);
   assert.equal(L.controleer(Object.assign(L.leeg(), { instapBezig: [{ id: 1 }] })), null);
 });
+
+test('samenvoegen: hoogste score, dezelfde antwoorden niet dubbel, laatste wijziging wint', () => {
+  const a = Object.assign(L.leeg(), { gewijzigd: '2', lessen: { 1: { score: 3 } }, antwoorden: [{ id: 'x', g: 1, z: 50, d: '2027-01-01' }], pauzes: [], fouten: {} });
+  const b = Object.assign(L.leeg(), { gewijzigd: '1', lessen: { 1: { score: 5, gedaan: true }, 2: { notitie: 'n' } }, antwoorden: [{ id: 'x', g: 1, z: 50, d: '2027-01-01' }], pauzes: ['2027-W01'] });
+  for (const r of [L.voegSamen(a, b), L.voegSamen(b, a)]) {
+    assert.deepEqual(r.lessen, { 1: { score: 5, gedaan: true }, 2: { notitie: 'n' } });
+    assert.equal(r.antwoorden.length, 1);
+    assert.deepEqual(r.pauzes, []);
+    assert.ok(L.controleer(r));
+  }
+});
+
+test('voorstel past bij de tijd', () => {
+  const st = L.leeg(), v = (m) => L.voorstel(st, m, '2027-01-05', 24).soort;
+  assert.deepEqual([v(5), v(25), v(60)], ['spel', 'instaptest', 'instaptest']);
+  for (let i = 1; i <= 4; i++) st.lessen[i] = { score: 4, gedaan: true };
+  assert.deepEqual([v(5), v(25), v(60)], ['herhaling', 'les', 'eindbaas']);
+  st.instap = { vrij: 5 }; st.bazen[1] = { vink: [], klaar: true };
+  for (let i = 21; i <= 24; i++) st.lessen[i] = { score: 4, gedaan: true };
+  st.bazen[6] = { vink: [], klaar: true };
+  assert.equal(v(60), 'nummer1');
+});
+
+test('niveau telt alleen op als het vorige gehaald is', () => {
+  const st = L.leeg(), bij = (soort, aantal) => st.bewijs.push({ soort, aantal });
+  bij('gebruikers', 50); assert.equal(L.niveau(st), 0);
+  st.instap = { vrij: 1 }; assert.equal(L.niveau(st), 1);
+  bij('taken', 20); assert.equal(L.niveau(st), 3);
+  bij('bijdragen', 3); assert.equal(L.niveau(st), 4);
+  bij('taken', 30); assert.equal(L.niveau(st), 5);
+});
+
+test('rekenhulp', () => {
+  assert.deepEqual(L.wilson(16, 20), { score: 80, laag: 58, hoog: 92 });
+  assert.equal(L.wilson(21, 20), null);
+  assert.equal(L.keten(80, 3), 51);
+  assert.equal(L.perSucces(0.1, 50), 0.2);
+  assert.equal(L.perSucces(0.1, 0), null);
+  assert.deepEqual(L.brier([{ kans: 50, uit: 1 }, { kans: 90, uit: null }]), { aantal: 1, score: 0.25 });
+  assert.equal(L.brier([]), null);
+  assert.deepEqual(L.nicheUitslag([2, 1, 0, 2, 2, 2]), { totaal: 9, zwakste: 2 });
+  assert.equal(L.nicheUitslag([2, 2, 2, 2, 2, 2]).zwakste, null);
+});
+
+test('promptbouwer laat lege velden weg en zegt wat mist', () => {
+  assert.equal(L.bouwPrompt({}).tekst, '');
+  const r = L.bouwPrompt({ resultaat: 'een mail', materiaal: 'notities' });
+  assert.ok(r.tekst.startsWith('<materiaal>\nnotities'));
+  assert.ok(!r.tekst.includes('Voor:'));
+  assert.equal(r.mist.length, 3);
+});

@@ -1,0 +1,41 @@
+Agent|AI die zelf de volgende stap kiest en tools gebruikt tot een doel bereikt is.|9
+Attention|De stap waarin een token informatie ophaalt bij andere tokens.|20
+Basislijn|De eenvoudigste oplossing die werkt. Alles wat je daarna maakt, moet beter zijn.|22
+Benchmark|Een vaste set taken waarmee je systemen vergelijkt.|8
+Branch|Een eigen lijn in git waarop je werkt zonder de hoofdversie te raken.|13
+Chunk|Een stuk van een document dat een zoekstap kan terugvinden.|15
+CI|Automatische controles bij elke wijziging van code.|13
+Compactie|Een lang gesprek samenvatten zodat er weer ruimte in de context is.|11
+Context|Alles wat het model nu kan zien: opdracht, gesprek, bestanden en toolresultaten.|1
+Context rot|Informatie terughalen wordt lastiger naarmate de context voller is.|11
+Datalek (leakage)|Informatie uit de test komt in de training terecht. De score lijkt dan te goed.|21
+Deelagent|Een agent die een afgebakend stuk werk doet en alleen het resultaat teruggeeft.|11
+Embedding|Een rij getallen die de betekenis van tekst voorstelt.|17
+Eval|Een test van een AI-systeem, met taken en een manier om te beoordelen.|6
+Foutanalyse|Echte resultaten lezen, fouten groeperen en tellen.|7
+Gewichten|De getallen in een model die tijdens training worden aangepast.|17
+Gradiënt|Zegt in welke richting en hoe sterk het verlies verandert.|19
+Hallucinatie|Een verzonnen feit of bron die echt klinkt.|1
+Hook|Een commando dat automatisch loopt op een vast moment, bijvoorbeeld na elke wijziging.|13
+Inproduct|Twee rijen getallen paarsgewijs vermenigvuldigen en optellen.|17
+Kalibratie|Hoe goed je zekerheid klopt met hoe vaak je juist bent.|18
+Leersnelheid|Hoe groot elke stap is bij het aanpassen van gewichten.|19
+LLM als beoordelaar|Een model dat antwoorden van een ander model keurt. Vergelijk het eerst met je eigen oordeel.|8
+MCP|Een open standaard om tools en data aan AI-apps te koppelen.|10
+Nulmeting|Meten hoe goed het gaat vóór je iets verandert.|5
+Overfitting|Een model kent de oefenvoorbeelden vanbuiten en faalt op nieuwe.|19
+Precision|Welk deel van je meldingen juist is.|21
+Prompt injection|Tekst van buitenaf die de AI andere opdrachten probeert te geven.|12
+Query, key en value|Wat een token zoekt, waarop het gevonden wordt en wat het doorgeeft.|20
+RAG|Eerst passende documenten zoeken en die dan meegeven aan het model.|15
+Recall|Welk deel van de echte gevallen je gevonden hebt.|21
+Rubriek|Een lijst met criteria waarmee twee mensen hetzelfde oordeel geven.|5
+Softmax|Maakt van scores kansen die samen 1 zijn.|18
+Temperatuur|Regelt hoe voorspelbaar of gevarieerd de keuze van tokens is.|18
+Testset|Taken die je apart houdt en waarop je niet verbetert.|6
+Token|Een stukje tekst: een woord, een deel van een woord of een leesteken.|1
+Tool|Een functie die een model kan aanvragen en die jouw programma uitvoert.|10
+Valstrik|Een testtaak waarbij het juiste antwoord "dat staat er niet" is.|6
+Verlies (loss)|Een getal dat zegt hoe fout het model zit. Lager is beter.|18
+Workflow|Een proces met AI waarvan de stappen vooraf vastliggen.|9
+Worktree|Een extra werkmap van dezelfde git-repo, handig voor agents naast elkaar.|13

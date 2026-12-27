@@ -8,7 +8,7 @@ import shutil
 import markdown
 
 ROOT = pathlib.Path(__file__).parent.parent
-DATA = ("fasen", "vindfout", "prompts", "technieken", "eindbazen", "missies", "bronnen")
+DATA = ("fasen", "vindfout", "prompts", "technieken", "eindbazen", "missies", "bronnen", "nummer1")
 KOPPEN = ("Waarom dit telt", "De kern", "Voorbeeld", "Zelf doen", "Klaar als", "Verder lezen")
 
 
@@ -80,6 +80,8 @@ def bouw(uitmap):
         for v in lijst:
             v["id"], v["fase"] = "I" + v["id"], fase
     data = {n: json.loads((ROOT / f"data/{n}.json").read_text(encoding="utf-8")) for n in DATA}
+    woorden = [r.split("|") for r in (ROOT / "data/woorden.txt").read_text(encoding="utf-8").splitlines() if r]
+    data["woorden"] = [{"woord": w, "uitleg": u, "les": int(n)} for w, u, n in woorden]
     data |= {"lessen": lessen, "instap": [v for f in sorted(instap) for v in instap[f]]}
     shutil.rmtree(uitmap, ignore_errors=True)
     shutil.copytree(ROOT / "site", uitmap)

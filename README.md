@@ -16,6 +16,8 @@ Een gratis Nederlandstalige leerroute om AI goed te **gebruiken, meten, bouwen e
 | 8 code-oefeningen | Python, nagekeken op je eigen computer |
 | 6 eindbazen en 6 missies | Grotere proeven met bewijs |
 | 10 promptsjablonen | Met uitleg waarom ze werken |
+| Nummer 1 | Nichekiezer, 5 niveaus en een plan van 12 weken om de beste te worden in één telbaar ding |
+| Hulpmiddelen | Promptbouwer, rekenhulp, voorspellingen bijhouden en een zoekbare woordenlijst |
 | Radar | Elke maandag automatisch nieuwe koppen van vaste bronnen |
 
 ## De fases
@@ -50,7 +52,9 @@ python3 scripts/score.py data/voorbeeld-resultaten.csv
 
 ## Privacy
 
-Je voortgang staat alleen in je browser. Er is geen account, geen tracking en geen server. Maak af en toe een back-up via *Instellingen*. Een weekverslag verlaat je browser alleen als jij het zelf verstuurt.
+Je voortgang staat in je browser. Er is geen account, geen tracking en geen eigen server. Een weekverslag verlaat je browser alleen als jij het zelf verstuurt.
+
+Wil je op meerdere toestellen werken? Zet dan bij *Instellingen* automatisch bewaren aan. De site schrijft je voortgang dan rechtstreeks naar jouw eigen privé-repo, met een GitHub-sleutel die alleen die repo opent. De sleutel blijft in je browser. Let op: andere sites op hetzelfde `github.io`-adres delen die opslag, dus gebruik een sleutel met zo weinig mogelijk rechten.
 
 ## Zelf bouwen
 
