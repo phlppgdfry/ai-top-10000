@@ -8,7 +8,7 @@
   const vast = (x) => JSON.stringify(x, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
   // Alleen de nieuwe sleutels met beperkte rechten. Klassieke sleutels openen al je repo's.
   const geldigeSleutel = (s) => /^github_pat_[A-Za-z0-9_]{20,250}$/.test(s);
-  const REDEN = { 401: 'De sleutel is verlopen of ongeldig.', 403: 'De sleutel heeft niet genoeg rechten, of GitHub vraagt even te wachten.', 404: 'De repo is niet gevonden met deze sleutel. Koos je de juiste repo?' };
+  const REDEN = { 401: 'De sleutel is verlopen of ongeldig.', 403: 'De sleutel heeft niet genoeg rechten, of GitHub vraagt even te wachten.', 404: 'Deze sleutel mag niet bij je repo. Open de sleutel op GitHub en kies bij "Repository access" voor "Only select repositories" met deze repo.' };
 
   function maak({ repo, sleutel, logica, fetch: haal }) {
     async function api(pad, opties) {

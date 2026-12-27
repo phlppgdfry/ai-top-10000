@@ -412,14 +412,15 @@
     const maak = `https://github.com/settings/personal-access-tokens/new?${new URLSearchParams({ name: 'AI Top 10.000', description: 'Bewaart mijn voortgang in één privé-repo', target_name: eigenaar || '', expires_in: '90', contents: 'write' })}`;
     const aan = knop('Zet aan', async () => {
       const s = veld.value.trim();
-      if (!Sync.geldigeSleutel(s)) { meld('Dit is geen beperkte sleutel. Die begint met github_pat_.'); return; }
-      aan.disabled = true;
-      try { await klant({ repo, sleutel: s }).controleer(); localStorage.setItem(SLEUTELPLEK, s); await synchroniseer(); teken(); meld(synctekst); } catch (e) { meld(e instanceof TypeError ? 'Geen verbinding met GitHub.' : e.message); aan.disabled = false; }
+      if (!Sync.geldigeSleutel(s)) { mis.textContent = 'Dit is geen beperkte sleutel. Die begint met github_pat_.'; return; }
+      aan.disabled = true; mis.textContent = 'Even controleren.';
+      try { await klant({ repo, sleutel: s }).controleer(); localStorage.setItem(SLEUTELPLEK, s); await synchroniseer(); teken(); meld(synctekst); } catch (e) { mis.textContent = e instanceof TypeError ? 'Geen verbinding met GitHub.' : e.message; aan.disabled = false; }
     });
+    const mis = el('p', { cls: 'mis', role: 'alert' });
     return el('section', { cls: 'formulier' }, el('h2', null, 'Automatisch bewaren op GitHub'), p('Zo raak je niets kwijt en werk je verder op je telefoon.'),
       !repo ? p('Vul eerst hieronder je privé-repo in bij Coach.') : [
-        el('ol', null, el('li', null, buiten('Maak een sleutel op GitHub', maak), '. Naam, duur en rechten zijn al ingevuld.'), el('li', null, 'Kies bij "Repository access" voor "Only select repositories" en dan alleen ', el('b', null, naam), '.'), el('li', null, 'Klik op "Generate token", kopieer de sleutel en plak hem hier.')),
-        el('label', { for: 'sleutel' }, 'Sleutel'), veld, aan,
+        el('ol', null, el('li', null, buiten('Maak een sleutel op GitHub', maak), '. Naam, duur en rechten zijn al ingevuld.'), el('li', null, 'Kies bij "Repository access" voor "Only select repositories" en vink dan ', el('b', null, naam), ' aan. Sla dit niet over: anders vindt de sleutel je repo niet.'), el('li', null, 'Kijk of bij "Permissions" staat: Contents, "Read and write".'), el('li', null, 'Klik op "Generate token", kopieer de sleutel en plak hem alleen hier. Deel hem nooit in een chat of mail.')),
+        el('label', { for: 'sleutel' }, 'Sleutel'), veld, aan, mis,
         el('p', { cls: 'klein' }, 'De sleutel blijft in deze browser, werkt 90 dagen en opent alleen die ene repo als je stap 2 volgt. Andere sites op hetzelfde webadres (github.io van dezelfde eigenaar) zouden hem kunnen lezen als daar een lek in zit. Doe dit dus alleen op je eigen toestel.')]);
   }
 

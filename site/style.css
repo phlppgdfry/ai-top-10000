@@ -124,3 +124,4 @@ html{scroll-padding-bottom:5rem}
 footer{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}#melding{bottom:calc(5rem + env(safe-area-inset-bottom))}header{padding-bottom:0}
 }
 .ruim h3{margin:0 0 .5rem}.ruim p{margin:.3rem 0}.hulp.ruim{grid-template-columns:repeat(auto-fill,minmax(min(100%,24rem),1fr))}.hulp.ruim li:hover{border-color:var(--lijn)}
+.mis{color:var(--fout);font-weight:600;margin-top:1rem}.mis:empty{display:none}
