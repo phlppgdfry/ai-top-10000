@@ -12,7 +12,7 @@ from email.utils import parsedate_to_datetime
 DOEL = pathlib.Path(__file__).parent.parent / "data/radar.json"
 BRONNEN = [
     # naam, soort, adres, maximum per week
-    ("Simon Willison", "Praktijk", "https://simonwillison.net/atom/everything/", 4),
+    ("Simon Willison", "Praktijk", "https://simonwillison.net/tags/llms.atom", 3),
     ("Hamel Husain", "Praktijk", "https://hamel.dev/index.xml", 2),
     ("Claude Code", "Tools", "https://github.com/anthropics/claude-code/releases.atom", 1),
     ("Hugging Face", "Open modellen", "https://huggingface.co/blog/feed.xml", 3),

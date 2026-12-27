@@ -46,7 +46,7 @@
 
   // ---------- vragenronde ----------
   function ronde(vak, vragen, opties) {
-    let i = 0; const uitslag = [];
+    const uitslag = (opties.al || []).slice(); let i = uitslag.length;
     function toon() {
       vak.replaceChildren();
       if (i >= vragen.length) { opties.klaar(uitslag, vak); return; }
@@ -62,8 +62,8 @@
         el('fieldset', { cls: 'rij' }, el('legend', null, 'Hoe zeker ben je?'), zekerheid), kijk);
       function nakijken() {
         const goed = gekozen === v.goed;
-        L.verwerk(st, v.id, goed, zeker, vandaag()); actief(); bewaar();
         uitslag.push({ id: v.id, goed, zeker, fase: v.fase });
+        L.verwerk(st, v.id, goed, zeker, vandaag()); actief(); if (opties.tussen) opties.tussen(uitslag); bewaar();
         kaart.querySelectorAll('input').forEach((x) => { x.disabled = true; });
         antwoorden.forEach((a) => { const t = a.textContent; if (t === v.opties[v.goed]) { a.classList.add('juist'); a.append(el('b', null, 'juist')); } else if (t === v.opties[gekozen]) { a.classList.add('fout'); a.append(el('b', null, 'jouw keuze')); } });
         const verder = knop(i + 1 < vragen.length ? 'Volgende vraag' : 'Bekijk je uitslag', () => { i++; toon(); });
@@ -99,6 +99,7 @@
       el('section', { cls: 'top' },
         el('div', null, el('h1', null, titel), p(uitleg), actie),
         el('div', null, route(), el('p', { cls: 'klein' }, `${gedaan} van de ${D.lessen.length} lessen gehaald.`, L.vrijgesteld(st) ? ` Fase 1 tot ${L.vrijgesteld(st)} mag je overslaan.` : ''))),
+      L.backupNodig(st, vandaag()) ? p('Je voortgang staat alleen in deze browser. ', naar('Maak een back-up', '#/instellingen'), '.') : null,
       el('section', null, el('h2', null, 'Deze week'),
         el('ol', { cls: 'week' },
           el('li', null, el('b', null, 'Maandag'), ' Lees de ', naar('radar', '#/radar'), ' en kies hoogstens 3 dingen.'),
@@ -158,10 +159,10 @@
   }
 
   function instaptest() {
-    const vak = el('div');
-    const begin = () => ronde(vak, D.instap, { klaar(u) {
-      const per = {}; u.forEach((x) => { if (x.goed) per[x.fase] = (per[x.fase] || 0) + 1; });
-      st.instap = { datum: vandaag(), per, vrij: L.vrijeFasen(per) }; bewaar();
+    const vak = el('div'), bezig = st.instapBezig;
+    const uitslag = (u) => { const per = {}; u.forEach((x) => { if (x.goed) per[x.fase] = (per[x.fase] || 0) + 1; }); st.instap = { datum: vandaag(), per, vrij: L.vrijeFasen(per) }; };
+    const begin = (al) => ronde(vak, D.instap, { al, tussen(u) { st.instapBezig = u.length < D.instap.length ? u.slice() : []; if (u.length === D.instap.length) uitslag(u); }, klaar(u) {
+      const per = st.instap.per;
       const n = L.volgende(st, D.lessen.length);
       vak.replaceChildren(el('section', { cls: 'vraag' }, el('h2', { tabindex: '-1' }, `${u.filter((x) => x.goed).length} van de 18 juist`),
         el('ul', { cls: 'kaal' }, D.fasen.map((f) => el('li', null, el('b', null, f.naam), `: ${per[f.nr] || 0} van 3`))),
@@ -169,7 +170,7 @@
         p('Drie vragen per fase is een ruwe schatting. Voelt een les te moeilijk, ga dan gerust een fase terug.'), n && naar(`Start met les ${n}`, `#/les/${n}`, 'knop')));
       vak.querySelector('h2').focus();
     } });
-    vak.append(p('Je krijgt 3 vragen per fase. Heb je een fase helemaal juist, dan mag je die overslaan. Gebruik geen AI en gok gerust als je het niet weet: geef dat dan ook aan.'), knop(st.instap ? 'Doe de test opnieuw' : 'Start de test', begin));
+    vak.append(p('Je krijgt 3 vragen per fase. Heb je een fase helemaal juist, dan mag je die overslaan. Je kunt tussendoor stoppen en later verdergaan. Gebruik geen AI en gok gerust als je het niet weet: geef dat dan ook aan.'), el('div', { cls: 'knoppen' }, bezig.length ? knop(`Ga verder bij vraag ${bezig.length + 1}`, () => begin(bezig)) : null, knop(bezig.length ? 'Begin opnieuw' : st.instap ? 'Doe de test opnieuw' : 'Start de test', () => { st.instapBezig = []; begin([]); }, bezig.length ? 'knop licht' : 'knop')));
     return ['Instaptest', el('div', null, el('h1', null, 'Instaptest'), vak)];
   }
 
@@ -277,7 +278,7 @@
     let zeker = false;
     const wis = knop('Wis alles', () => { if (!zeker) { zeker = true; wis.textContent = 'Klik nog eens om echt alles te wissen'; return; } st = L.leeg(); bewaar(); teken(); meld('Alles is gewist.'); }, 'knop licht');
     return ['Instellingen', el('div', null, el('h1', null, 'Back-up en instellingen'),
-      el('section', null, el('h2', null, 'Back-up'), p('Je voortgang staat alleen in deze browser. Wis je de browsergegevens, dan ben je haar kwijt. Maak dus af en toe een back-up, ook om van toestel te wisselen.'), knop('Download back-up', () => { const u = URL.createObjectURL(new Blob([JSON.stringify(st)], { type: 'application/json' })); const a = el('a', { href: u, download: `ai-top-10000-${vandaag()}.json` }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); }), el('div', { cls: 'formulier' }, el('label', { for: 'terug' }, 'Zet een back-up terug. Dit vervangt je huidige voortgang.'), bestand)),
+      el('section', null, el('h2', null, 'Back-up'), p('Je voortgang staat alleen in deze browser. Wis je de browsergegevens, dan ben je haar kwijt. Maak dus af en toe een back-up, ook om van toestel te wisselen.'), knop('Download back-up', () => { st.backup = vandaag(); bewaar(); const u = URL.createObjectURL(new Blob([JSON.stringify(st)], { type: 'application/json' })); const a = el('a', { href: u, download: `ai-top-10000-${vandaag()}.json` }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); }), el('div', { cls: 'formulier' }, el('label', { for: 'terug' }, 'Zet een back-up terug. Dit vervangt je huidige voortgang.'), bestand)),
       el('section', { cls: 'formulier' }, el('h2', null, 'Coach'), el('label', { for: 'coach' }, 'Privé-repo op GitHub waar je weekverslag naartoe gaat'), veld, knop('Bewaar', () => { const w = veld.value.trim(); if (w && !zetCoach(w)) { meld('Schrijf het als naam/repo.'); return; } if (!w) { try { localStorage.removeItem(COACH); } catch (e) { /* geen opslag */ } } meld('Bewaard.'); })),
       el('section', null, el('h2', null, 'Opnieuw beginnen'), wis))];
   }

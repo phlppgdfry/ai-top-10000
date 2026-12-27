@@ -5,7 +5,7 @@
   const HERHAAL = [7, 21, 56]; // na 1, 3 en 8 weken
   const SOORTEN = ['kaggle', 'taken', 'gebruikers', 'bijdragen'];
 
-  const leeg = () => ({ v: 1, instap: null, lessen: {}, antwoorden: [], fouten: {}, dagen: {}, pauzes: [], bewijs: [], spel: {}, bazen: {}, verstuurd: [] });
+  const leeg = () => ({ v: 1, instap: null, instapBezig: [], backup: null, lessen: {}, antwoorden: [], fouten: {}, dagen: {}, pauzes: [], bewijs: [], spel: {}, bazen: {}, verstuurd: [] });
   const alsDatum = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const utc = (s) => { const [j, m, d] = s.split('-').map(Number); return new Date(Date.UTC(j, m - 1, d)); };
   const plus = (s, n) => new Date(utc(s).getTime() + n * DAG).toISOString().slice(0, 10);
@@ -83,6 +83,9 @@
     };
   }
 
+  // Pas zeuren als er iets te verliezen is: 20 antwoorden, en 30 dagen geen back-up.
+  const backupNodig = (st, vandaag) => st.antwoorden.length >= 20 && (!st.backup || plus(st.backup, 30) <= vandaag);
+
   const isDatum = (s) => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s);
   const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
   /** Geeft een geldige kopie terug, of null. Een back-up kan van overal komen. */
@@ -90,17 +93,19 @@
     if (!isObj(x) || x.v !== 1) return null;
     const s = Object.assign(leeg(), x);
     const goed = ['lessen', 'fouten', 'dagen', 'spel', 'bazen'].every((k) => isObj(s[k]))
-      && ['antwoorden', 'pauzes', 'bewijs', 'verstuurd'].every((k) => Array.isArray(s[k]))
+      && ['antwoorden', 'pauzes', 'bewijs', 'verstuurd', 'instapBezig'].every((k) => Array.isArray(s[k]))
       && s.antwoorden.every((a) => isObj(a) && typeof a.id === 'string' && isDatum(a.d) && [0, 1].includes(a.g) && [50, 75, 95].includes(a.z))
       && Object.values(s.fouten).every((f) => isObj(f) && [0, 1, 2].includes(f.stap) && isDatum(f.op))
       && Object.values(s.lessen).every(isObj) && Object.values(s.bazen).every((b) => isObj(b) && Array.isArray(b.vink))
       && Object.keys(s.dagen).every(isDatum)
       && s.bewijs.every((b) => isObj(b) && SOORTEN.includes(b.soort) && Number.isInteger(b.aantal) && b.aantal > 0 && typeof b.titel === 'string')
+      && (s.backup === null || isDatum(s.backup))
+      && s.instapBezig.length < 18 && s.instapBezig.every((a) => isObj(a) && typeof a.id === 'string' && typeof a.goed === 'boolean' && Number.isInteger(a.fase))
       && (s.instap === null || (isObj(s.instap) && Number.isInteger(s.instap.vrij) && s.instap.vrij >= 0 && s.instap.vrij <= 5));
     return goed ? s : null;
   }
 
-  const api = { HERHAAL, SOORTEN, leeg, alsDatum, plus, week, reeks, gehaald, vrijgesteld, open, volgende, vrijeFasen, verwerk, klaarVoorHerhaling, kalibratie, weekverslag, controleer };
+  const api = { HERHAAL, SOORTEN, leeg, alsDatum, plus, week, reeks, gehaald, vrijgesteld, open, volgende, vrijeFasen, verwerk, klaarVoorHerhaling, kalibratie, weekverslag, backupNodig, controleer };
   if (typeof module !== 'undefined') module.exports = api;
   else wereld.Logica = api;
 })(typeof window === 'undefined' ? globalThis : window);

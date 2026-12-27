@@ -78,3 +78,19 @@ test('weekverslag telt en kapt lange tekst af', () => {
   assert.equal(v.bewijs.taken, 20);
   assert.equal(v.tekst.af.length, 500);
 });
+
+test('back-up: pas herinneren als er iets te verliezen is', () => {
+  const st = L.leeg();
+  assert.equal(L.backupNodig(st, '2027-01-01'), false);
+  st.antwoorden = Array(20).fill({ id: 'L1-1', g: 1, z: 75, d: '2027-01-01' });
+  assert.equal(L.backupNodig(st, '2027-01-01'), true);
+  st.backup = '2027-01-01';
+  assert.equal(L.backupNodig(st, '2027-01-30'), false);
+  assert.equal(L.backupNodig(st, '2027-01-31'), true);
+});
+
+test('oude voortgang zonder nieuwe velden blijft geldig, een halve test met rommel niet', () => {
+  const oud = L.leeg(); delete oud.instapBezig; delete oud.backup;
+  assert.deepEqual(L.controleer(oud).instapBezig, []);
+  assert.equal(L.controleer(Object.assign(L.leeg(), { instapBezig: [{ id: 1 }] })), null);
+});

@@ -6,32 +6,32 @@
 - Het jaartal weglaten
 ! Een citaat kan volledig verzonnen zijn. "Ja" van het model is geen bewijs.
 ? Waarom werkt "Je antwoord wordt voorgelezen, dus vermijd X" vaak beter dan "Vermijd X"?
-- De zin is langer
-- Het model wordt er beleefder van
-+ Het model begrijpt het doel en vermijdt ook vergelijkbare problemen
-- Het woord "dus" activeert een speciale functie
+- De zin is langer, en langere zinnen wegen zwaarder
+- Het model wordt er beleefder en dus voorzichtiger van
++ Het model begrijpt het doel erachter
+- Het woord "dus" is een commando
 ! De reden laat het model veralgemenen.
 ? Je laat een lang rapport in één keer maken en de conclusie klopt niet. Wat verander je het eerst?
 - Een langer rapport vragen
 - Alleen de conclusie herschrijven
-- Een ander lettertype
-+ Tussenresultaten vragen die je apart controleert
+- Een ander model dezelfde opdracht geven
++ Tussenresultaten vragen
 ! Dan zie je waar de fout begon.
 # fase 2
 ? Welk testplan is het eerlijkst?
 + Prompt verbeteren op 14 taken en pas daarna testen op 6 aparte taken
-- Prompt verbeteren tot alle 20 taken slagen, en die score melden
+- Prompt verbeteren tot alle 20 taken slagen, en daarna die score eerlijk melden
 - De 5 mooiste resultaten kiezen
 - Het model zichzelf een cijfer geven
 ! De aparte taken laten zien of de verbetering ook elders werkt.
 ? Model A scoort 9/10 en B 8/10. Wat klopt?
-- A is 10% beter, dus kiezen
+- A is 10% beter, dus A is de logische keuze
 + Met 10 taken weet je dit nog niet
 - B is onbruikbaar
-- Eén verschil is altijd bewijs
+- Eén taak verschil is genoeg als de test eerlijk was
 ! Eén taak verschil kan makkelijk toeval zijn.
 ? Je beoordeelt 40 mislukte antwoorden. Wat doe je eerst?
-- Overal "wees nauwkeuriger" toevoegen
+- Overal "wees nauwkeuriger" toevoegen en meteen alles opnieuw testen
 - Een groter model kiezen
 + Lezen, notities maken en soorten fouten tellen
 - De 40 antwoorden verwijderen
@@ -39,9 +39,9 @@
 # fase 3
 ? Een agent leest mails van onbekenden, kent klantdata en kan mailen. Wat is de beste eerste maatregel?
 - In de prompt zetten dat hij aanvallen moet negeren
-- Een nieuwer model kiezen
+- Een nieuwer model kiezen dat beter tegen aanvallen kan
 - De mails eerst vertalen
-+ Hem alleen concepten laten maken die een mens verstuurt
++ Hem alleen concepten laten maken
 ! Zo haal je één van de drie gevaarlijke eigenschappen weg.
 ? Waar controleer je of een agent een bestelling mag annuleren?
 + In de code van de tool
@@ -57,7 +57,7 @@
 ! Vaste stappen zijn goedkoper, sneller en beter te testen.
 # fase 4
 ? De agent maakt een falende test groen door de verwachte waarde aan te passen. Wat is de juiste reactie?
-- Goed, groen is groen
+- Goedkeuren, want de agent weet welke waarde de code nu echt teruggeeft
 - De test verwijderen
 + Nagaan welk gedrag juist is en de echte oorzaak oplossen
 - De test vaker uitvoeren
@@ -69,7 +69,7 @@
 + Of het juiste stuk tekst gevonden werd
 ! Zoeken en antwoorden zijn twee aparte bronnen van fouten.
 ? Wat dwingt een regel in een project echt af?
-+ Een controle in CI die de samenvoeging blokkeert
++ Een controle in CI
 - Een zin in de README
 - Een herinnering in de prompt
 - Een opmerking in de code
@@ -89,7 +89,7 @@
 ! Voorspelling 6, fout −3, kwadraat 9.
 ? Waarvoor dienen query en key in attention?
 - Om de gebruiker aan te melden
-- Om data te versleutelen
+- Om te bepalen welke tokens uit de tekst verwijderd mogen worden
 - Om het antwoord te vertalen
 + Om te bepalen hoeveel een token van een ander token gebruikt
 ! Hun inproduct wordt via softmax een gewicht.
@@ -109,6 +109,6 @@
 ? Wat maakt een eerste open-sourcebijdrage sterk?
 - Zoveel mogelijk bestanden wijzigen
 - Niet zeggen wat je deed
-+ Een klein probleem, een test en een duidelijke reden
++ Een klein probleem met een test
 - De code van het hele project herschrijven
 ! Klein, bewezen en makkelijk na te kijken.

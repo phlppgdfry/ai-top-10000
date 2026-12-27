@@ -36,10 +36,13 @@ class Inhoud(unittest.TestCase):
             self.assertNotRegex(les["html"], r"<p>[^<]*\n(- |\d+\. )", les["nr"])
             self.assertNotIn("```", les["html"])
 
-    def test_juiste_antwoord_is_niet_steeds_het_langste(self):
-        vragen = [v for x in self.d["lessen"] for v in x["vragen"]]
-        langste = sum(len(v["opties"][v["goed"]]) == max(map(len, v["opties"])) for v in vragen)
-        self.assertLess(langste / len(vragen), 0.45)
+    def test_lengte_verraadt_het_antwoord_niet(self):
+        """Geen enkele plaats op lengte (langste ... kortste) mag te vaak juist zijn."""
+        for naam, vragen, grens in (("lessen", [v for x in self.d["lessen"] for v in x["vragen"]], 0.35), ("instaptest", self.d["instap"], 0.45)):
+            plaatsen = [0] * 4
+            for v in vragen:
+                plaatsen[sorted(v["opties"], key=len, reverse=True).index(v["opties"][v["goed"]])] += 1
+            self.assertLess(max(plaatsen) / len(vragen), grens, f"{naam}: {plaatsen}")
 
     def test_vind_de_fout(self):
         for s in self.d["vindfout"]:

@@ -12,13 +12,13 @@
 - Het model past de prijs op de site aan
 ! Training stopt op een datum. Actuele feiten moeten uit een bron komen.
 ? Wat is de context van een model?
-- Alles wat het tijdens training las, plus je vorige gesprekken in andere apps
+- Alles wat het tijdens de training heeft gelezen
 - De computer waarop het draait
 + Alles wat het nu kan zien: opdracht, gesprek, bestanden en toolresultaten
 - Alleen je laatste zin
 ! Staat iets niet in de context, dan moet het uit training komen, opgezocht worden of geraden worden.
 ? Eén antwoord was perfect. Wat weet je dan?
-- Dat het model deze taak beheerst
+- Dat het model deze taak beheerst, want het begreep je meteen
 - Dat je prompt klaar is
 - Dat het model deze taak voortaan ook met andere invoer aankan
 + Dat het één keer lukte, en dat je vaker moet testen
@@ -26,7 +26,7 @@
 ? Bij welke taak is controle het makkelijkst?
 + Code schrijven waarvoor je een goede test hebt
 - Een citaat van een beroemd persoon zoeken uit het hoofd
-- Voorspellen welke markt volgend jaar groeit
+- Voorspellen welke markt volgend jaar het hardst groeit
 - Uitleggen waarom een klant echt vertrok
 ! Een test geeft snel ja of nee. Daarom werkt AI zo goed samen met controleerbaar werk.
 # les 2
@@ -34,36 +34,36 @@
 - Een collega laten stemmen over het beste model
 + Je opdracht aan iemand zonder voorkennis geven en kijken of die het snapt
 - Twee modellen als collega's laten overleggen
-- Vooraf aan een collega vragen welk antwoord die van het model verwacht te krijgen
+- Een collega vragen welk antwoord die verwacht
 ! Raakt een mens zonder context in de war, dan geldt dat ook voor AI.
 ? Waarom geef je de reden achter een regel mee?
 - Dat maakt de opdracht beleefder
-- Het model controleert dan zelf of de regel wel klopt en past hem zo nodig aan
+- Het model controleert dan zelf of de regel klopt
 + Het model kan de bedoeling ook toepassen op gevallen die je niet noemde
 - Het verlaagt altijd de kosten
 ! Met de reden kan het model veralgemenen, zoals bij tekst die wordt voorgelezen.
 ? Je wilt een vaste toon en vorm. Wat helpt het meest?
 - Een lange lijst met alles wat het model niet mag doen
 - Vragen om creatief te zijn
-- Een zo lang mogelijke opdracht
+- Een zo lang mogelijke opdracht met veel bijvoeglijke naamwoorden
 + 3 tot 5 goede, gevarieerde voorbeelden
 ! Voorbeelden sturen vorm en toon heel sterk. Zorg voor variatie, zodat het geen toevallig patroon overneemt.
 ? Welke zin levert het vaakst meteen een aangepaste functie op?
 + "Verbeter deze functie zodat lege invoer geen crash geeft."
 - "Welke drie verbeteringen zou jij voor deze functie aanraden, en waarom?"
 - "Wat vind je van deze functie?"
-- "Zijn er verbeteringen mogelijk?"
+- "Zijn er in deze functie nog verbeteringen mogelijk volgens jou?"
 ! Vraag om de actie die je wilt. De andere zinnen vragen om een mening of advies.
 ? Waarom zet je materiaal tussen labels zoals <context>?
 - Omdat het model anders niets kan lezen
 + Zodat instructies en materiaal niet door elkaar lopen
 - Omdat het model alleen tekst tussen labels als waar beschouwt
-- Zodat het antwoord automatisch korter wordt
+- Zodat het antwoord automatisch korter en goedkoper wordt
 ! De naam van het label is niet magisch. Duidelijk scheiden is wat helpt.
 # les 3
 ? Waar knip je een groot project het best?
 - Na elke zin
-- Precies in het midden
+- Precies in het midden, zodat beide helften even groot zijn
 + Waar je een resultaat hebt dat je kunt controleren
 - Telkens als het antwoord langer wordt dan ongeveer één pagina
 ! Een stap zonder controle geeft wel extra werk, maar geen extra zekerheid.
@@ -75,18 +75,18 @@
 ! Volgens Anthropic kan de vraag onderaan de kwaliteit in tests tot 30% verhogen.
 ? Waarom vraag je eerst letterlijke citaten?
 + Je kunt nagaan of de analyse op de echte tekst steunt
-- Het model onthoudt citaten beter dan gewone zinnen uit de tekst
+- Het model onthoudt citaten beter dan gewone zinnen
 - Het model kan alleen met citaten rekenen
 - Dan hoef je de bron nooit te openen
 ! Citaten verankeren het antwoord. Steekproeven blijven nodig.
 ? Waarom controleer je in een nieuw gesprek?
-- Een nieuw gesprek gebruikt een slimmer model
+- Een nieuw gesprek gebruikt automatisch een slimmer model
 + De eerdere redenering stuurt de controle dan niet
 - Oude gesprekken worden na een uur gewist
 - Het model mag zijn eigen fouten in hetzelfde gesprek niet verbeteren
 ! Verse ogen zien meer. Dat geldt ook voor AI.
 ? Wat is een goede controle?
-- "Ziet er professioneel uit"
+- "De tekst ziet er professioneel uit en is goed opgemaakt"
 - "Het model heeft zijn antwoord twee keer nagelezen en is zeker"
 + "Elke prijs staat ook echt op de gelinkte pagina"
 - "De tekst is lang genoeg"
@@ -101,18 +101,18 @@
 ? "Na de nieuwe website steeg de verkoop, dus de website werkt." Wat is er mis?
 - Niets, want de stijging volgde meteen op de vernieuwing
 - Verkoop kun je niet meten
-- Websites hebben nooit effect
+- Websites hebben nooit effect op de verkoop
 + Er kan ook een andere oorzaak zijn
 ! Daarna betekent niet daardoor. Denk aan seizoen, reclame of een concurrent die stopte.
 ? Het model geeft drie keer hetzelfde antwoord. Wat betekent dat?
 + Het is consistent, maar kan nog steeds fout zijn
-- Het is bewezen waar
 - Het is zeker verzonnen
+- Het is bewezen waar, want toeval is dan uitgesloten
 - Drie losse bronnen bevestigen dus dezelfde uitkomst
 ! Verschillen zijn een waarschuwing. Gelijkheid is geen bewijs.
 ? Welke fout controleer je als eerste op een factuur?
 - Een lelijke zin
-- Een te groot logo
+- Of het logo scherp genoeg is afgedrukt
 + Het bedrag en het rekeningnummer
 - De opmaak en de volgorde van de adresregels
 ! Kijk naar schade en naar hoe snel iemand de fout vanzelf merkt.
@@ -120,24 +120,24 @@
 - Zekerder formuleren
 + Schrappen of duidelijk als onbewezen markeren
 - Laten staan, omdat het model ze met zekerheid formuleert
-- Naar het einde verplaatsen
+- Naar het einde verplaatsen, waar het minder opvalt
 ! Een bewering zonder steun mag niet als feit blijven staan.
 # les 5
 ? Welk criterium is het best meetbaar?
 - "De samenvatting leest vlot en komt professioneel over"
 - "De lezer is blij"
-- "De AI doet zijn best"
+- "De lezer is tevreden over de hele samenvatting"
 + "Alle deadlines uit het document staan erin"
 ! Twee mensen kunnen dit nakijken en tot hetzelfde oordeel komen.
 ? Waarom doe je een nulmeting?
 + Om te weten of AI iets verbetert tegenover nu
 - Om het model op te warmen
 - Om het model vooraf aan jouw onderwerp te laten wennen
-- Omdat elk model op nul begint
+- Omdat elk model bij een nieuwe taak weer op nul begint
 ! Zonder vergelijking zegt 85% weinig.
 ? 98% van de betalingen gaat goed, 2% naar een foute rekening. Wat concludeer je?
 - 98% is altijd genoeg
-- 98% is hoog, dus de overige fouten kunnen later opgelost worden
+- 98% is hoog, de rest kan later opgelost worden
 + De ernst van de fout telt, dus dit is mogelijk onaanvaardbaar
 - De test is te streng
 ! Weeg fouten naar schade. Bij betalingen hoort een harde controle.
@@ -155,7 +155,7 @@
 ! Een perfect maar onbetaalbaar antwoord is ook niet bruikbaar.
 # les 6
 ? Waarom zitten er valstrikken in je testset?
-- Om het model te straffen
+- Om te meten hoe snel het model een antwoord kan geven
 + Om te zien of het eerlijk zegt dat iets ontbreekt
 - Om het model te laten oefenen met moeilijke vragen voor later
 - Om tokens te besparen
@@ -164,7 +164,7 @@
 - Het model dat je test
 - Een tweede AI-model dat het eerste model controleert
 + Jij of iemand met kennis van het vak
-- De maker van het model
+- De maker van het model, want die kent het het best
 ! Anders meet je alleen of AI het met AI eens is.
 ? Waarom houd je een deel van de taken apart?
 + Om te merken of je alleen de oefentaken beter maakte
@@ -179,9 +179,9 @@
 + 20 tot 50 uit echte situaties
 ! Anthropic raadt dit aan als start. Meer wordt nuttig als je kleine verschillen wilt zien.
 ? Je testtaken bevatten echte klantnamen. Wat doe je?
-- Niets, het is maar een test
+- Alleen de achternamen weghalen, dat is genoeg
 + Vervangen door fictieve gegevens
-- Alleen achternamen weghalen
+- Niets, het is maar een test
 - De set openbaar zetten met een waarschuwing
 ! Haal persoonsgegevens weg voor je iets deelt. Ook een adres of unieke situatie kan iemand verraden.
 # les 7
@@ -189,7 +189,7 @@
 - Een nieuw model kopen
 - Categorieën van internet kopiëren
 + Echte resultaten helemaal lezen
-- De prompt langer maken
+- De prompt langer maken en opnieuw testen
 ! Eerst kijken, dan indelen, dan pas veranderen.
 ? Je telt 8 gemiste deadlines, 4 te lange teksten en 2 foute namen. De schade is gelijk. Waar begin je?
 - Bij de foute namen
@@ -201,13 +201,13 @@
 + Dan weet je wat het verschil maakte
 - Een prompt mag maar één wijziging krijgen
 - Anders wordt het model boos
-- Dan hoef je niet opnieuw te testen
+- Dan hoef je de andere taken niet opnieuw te testen
 ! Test daarna wel alles opnieuw, want een verbetering kan iets anders breken.
 ? In een proces met 6 stappen gaat stap 2, 4 en 6 fout. Waar kijk je eerst?
-- Stap 6, want die ziet de klant
+- Alle stappen tegelijk, want elke stap telt even zwaar
 + Stap 2, want die kan de rest veroorzaken
 - Stap 6, want alleen het eindresultaat telt voor de klant
-- Alle stappen even lang
+- Stap 4, want die ligt in het midden
 ! Vroege fouten werken door. Los de eerste op en kijk wat overblijft.
 ? Een antwoord klopt, maar je test keurt het af. Wat is er aan de hand?
 - Het model moet strenger
@@ -219,11 +219,11 @@
 ? A haalt 16/20 en B 14/20. Wat besluit je?
 - A is bewezen beter
 - B is bewezen slechter
-- A is beter, want twee taken verschil is 10% en dat is ruim genoeg om te kiezen
+- A is beter, want 10% verschil is ruim genoeg
 + Het verschil kan toeval zijn, dus test meer of kijk ook naar kosten
 ! De intervallen, ongeveer 58–92% en 48–85%, overlappen sterk.
 ? Wanneer kies je code als beoordelaar?
-+ Als er een exact of controleerbaar antwoord is
++ Bij een exact antwoord
 - Als de antwoorden lang zijn en vooral op toon verschillen
 - Als niemand weet wat goed is
 - Alleen bij programmeertaken
@@ -232,7 +232,7 @@
 - Het duurste model kiezen
 + Zijn oordeel vergelijken met dat van jezelf op voorbeelden
 - Vragen of het objectief is
-- Hetzelfde antwoord twee keer laten beoordelen op dezelfde dag
+- Hetzelfde antwoord twee keer laten beoordelen
 ! Ook een beoordelaar moet je testen.
 ? Een agent slaagt per keer in 80%. Hoe vaak slaagt hij drie keer op rij, als elke keer losstaat van de vorige?
 - 80%
@@ -243,13 +243,13 @@
 ? Wat maakt een interval meestal kleiner?
 - Dezelfde taken nog eens anders formuleren
 + Meer onafhankelijke taken
-- Een langer antwoord
-- Een strengere titel
+- Het model langere antwoorden laten geven
+- Een strengere titel boven het rapport
 ! Meer waarnemingen geven minder onzekerheid. Dezelfde taak herhalen helpt, maar vervangt geen nieuwe taken.
 # les 9
 ? Wat is het verschil tussen een workflow en een agent?
 - Een agent is altijd sneller
-- Een workflow is een agent met minder tools, en een agent is een workflow met internet erbij
+- Een workflow is een agent met minder tools
 - Een agent kost niets
 + Bij een workflow liggen de stappen vast, bij een agent kiest AI de volgende stap
 ! Allebei kunnen AI gebruiken. Het gaat om wie de route bepaalt.
@@ -262,7 +262,7 @@
 ? Wanneer past een agent goed?
 - Als de stappen altijd gelijk zijn
 + Als de route vooraf onbekend is en je het resultaat kunt controleren
-- Als een fout niet terug te draaien is, zodat het model extra goed zal nadenken
+- Als een fout niet terug te draaien is
 - Als je geen test kunt bedenken
 ! Zonder controle of herstel is vrijheid juist gevaarlijk.
 ? Mails gaan eerst naar klacht, vraag of spam, en daarna naar een eigen aanpak. Welk patroon is dat?
@@ -273,27 +273,27 @@
 ! Sorteren, ook *routing* genoemd, stuurt elk soort werk naar een passende aanpak.
 ? Wanneer maak je een systeem ingewikkelder?
 - Zodra een groter bedrijf dezelfde techniek in productie gebruikt
-- Als de demo saai is
-- Altijd na een maand
-+ Als je meet dat de eenvoudige versie tekortschiet
+- Als de demo voor publiek wat saai overkomt
+- Altijd na een maand, om bij te blijven
++ Als de eenvoudige versie faalt
 ! Extra onderdelen moeten hun nut bewijzen.
 # les 10
 ? Wie voert een tool echt uit?
-- Het model
+- De maker van de tool
 + Jouw programma, of de app rond het model
 - Het model zelf, op de servers van de maker
-- De tool start zichzelf
+- De tool start zichzelf zodra zijn naam genoemd wordt
 ! Het model vraagt alleen. Daarom horen rechten en controles in de code.
 ? Welke foutmelding helpt een agent het meest?
-- "Error"
+- "Error 500: de aanvraag is niet gelukt"
 - "Er ging iets mis bij het ophalen, probeer het later opnieuw"
-+ "Order niet gevonden. Gebruik 6 cijfers, zonder letters."
-- Een lege tekst
++ "Gebruik 6 cijfers, geen letters."
+- Een lege tekst, zodat de agent niet in de war raakt
 ! Zeg wat er fout is en hoe het wel moet.
 ? Wat is MCP?
 + Een open standaard om tools en data aan AI-apps te koppelen
 - Een taalmodel van GitHub
-- Een keurmerk waarmee je weet dat een gekoppelde tool veilig is
+- Een keurmerk voor veilige tools
 - Een soort betaalabonnement
 ! Het regelt de koppeling, niet het vertrouwen. Kijk zelf wie de tool maakte.
 ? Waarom is `beheer(actie, data)` een zwakke tool?
@@ -304,14 +304,14 @@
 ! Smalle tools zijn duidelijker en makkelijker te begrenzen.
 ? Een agent mag terugbetalingen voorbereiden. Wat is het veiligst?
 - Een duidelijke regel in de prompt met het maximale bedrag erin
-+ Een tool die alleen een aanvraag klaarzet voor een mens
-- Volledige toegang tot de bankrekening
++ Een tool die alleen een aanvraag klaarzet
+- Volledige toegang tot de bankrekening, met logboek
 - De agent laten beloven dat hij controleert
 ! Wat de tool niet kan, kan ook niet misgaan.
 # les 11
 ? Wat is context rot?
 - Een virus in een document
-- Een model geeft slechtere antwoorden naarmate zijn training langer geleden is
+- Een model wordt slechter naarmate het ouder is
 + Informatie terughalen wordt lastiger als de context voller raakt
 - Een gesprek dat na een jaar vervalt
 ! Meer meegeven kan dus slechter werken. Kies wat ertoe doet.
@@ -322,7 +322,7 @@
 + Welke tests slagen en falen
 ! Status met vaste velden past goed in JSON. Vrije notities mogen gewone tekst zijn.
 ? Wat is een risico van samenvatten tijdens lang werk?
-+ Belangrijke details kunnen wegvallen
++ Details kunnen wegvallen
 - Het model vergeet hoe taal werkt
 - Het model leert de samenvatting vanbuiten
 - Het gesprek wordt openbaar
@@ -331,11 +331,11 @@
 - Omdat die gratis is
 + Die leest veel en geeft alleen de korte conclusie terug
 - Omdat die nooit fouten maakt
-- Een deelagent mag meer rechten krijgen dan de hoofdagent zelf
+- Die mag meer rechten krijgen dan de hoofdagent
 ! Zo blijft de hoofdcontext schoon. Het kost wel extra tokens.
 ? Wat hoort zeker in een goede overdracht?
-- Elke toolaanroep
-- De volledige code
+- Alleen wat er nog misgaat
+- Een woordelijke kopie van het hele gesprek tot nu toe
 + Doel, besluiten, stand en volgende stap
 - De volledige code en elke uitgevoerde toolaanroep
 ! De volgende sessie moet verder kunnen zonder alles opnieuw te ontdekken.
@@ -348,7 +348,7 @@
 ! Onbetrouwbare inhoud bevat hier een instructie die het model kan volgen.
 ? Welke combinatie is het gevaarlijkst?
 + Privédata, onbetrouwbare inhoud en iets naar buiten kunnen sturen
-- Een lange prompt, veel tools en een model dat zelfstandig bestanden kan lezen
+- Een lange prompt, veel tools en een klein model
 - Lezen, samenvatten en tonen op je eigen scherm
 - Drie tools met een korte naam
 ! Haal minstens één van de drie weg of zet er een mens tussen.
@@ -366,7 +366,7 @@
 ! Deel de kosten door de slaagkans. Eigen controletijd maakt het verschil vaak nog groter.
 ? Bij welke stap vraag je zeker toestemming aan een mens?
 - Een bestand lezen
-- Een test uitvoeren
+- Een rapport maken dat alleen jij kunt lezen
 - Een concept schrijven voor een grote groep klanten
 + Een mail naar alle klanten versturen
 ! Versturen is extern en niet terug te draaien.

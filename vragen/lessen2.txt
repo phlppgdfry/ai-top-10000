@@ -1,9 +1,9 @@
 # les 13
 ? Wat hoort in een korte CLAUDE.md?
-+ Testcommando's en afspraken die niet uit de code blijken
-- Een kopie van alle broncode
++ Testcommando's en vaste afspraken
+- Een kopie van alle broncode in het project
 - Een overzicht van alle mappen en een samenvatting van elk bestand
-- Alle oude gesprekken
+- Alle oude gesprekken met de agent, op datum
 ! Wat de agent zelf kan vinden, neemt alleen plaats in.
 ? Een commando mag nooit worden uitgevoerd. Wat doe je?
 - Het in hoofdletters in CLAUDE.md zetten
@@ -12,52 +12,52 @@
 - Erop vertrouwen dat het model het snapt
 ! Een instructie kan gemist worden. Een blokkade niet.
 ? Wat is het beste bewijs dat een bug is opgelost?
-- Het model zegt "opgelost"
+- Het model zegt "opgelost" en is er heel zeker van
 - Een uitleg van de agent waarin de oorzaak duidelijk staat
 + Een test die eerst faalde en nu slaagt
-- Er zijn meer regels code
+- Er zijn meer regels code bijgekomen dan verwijderd
 ! De falende test bewijst dat je het echte probleem had.
 ? Wanneer sla je een uitgebreid plan over?
-- Bij een nieuwe database
+- Bij een nieuwe database, want die is nog leeg
 - Bij een wijziging die maar één tabel in de database raakt
-- Bij code die je niet kent
+- Bij code die je nog niet kent, om tijd te winnen
 + Bij een klein en duidelijk klusje
 ! Plannen kost ook tijd. Gebruik het waar een foute aanpak duur is.
 ? Twee agents werken tegelijk in hetzelfde project. Hoe voorkom je botsingen?
-+ Elk een eigen worktree en branch geven
-- Ze allebei haast geven
++ Elk een eigen worktree geven
+- Ze allebei vragen om sneller te werken
 - Afspreken dat ze niet tegelijk hetzelfde bestand opslaan
-- Git uitschakelen
+- Git uitschakelen tot ze allebei klaar zijn
 ! Een gedeelde map is gedeelde toestand. Een worktree houdt het werk apart.
 # les 14
 ? Wat liet de studie met 52 ontwikkelaars zien?
 - AI maakt iedereen slechter
 + De AI-groep scoorde gemiddeld lager op de kennistest, en de manier van gebruik telde
-- De AI-groep was veel sneller klaar en scoorde daardoor hoger op de vragen over fouten zoeken
+- De AI-groep was veel sneller en scoorde hoger
 - Leren met AI is onmogelijk
 ! Het was 50% tegen 67%. De studie was klein en mat begrip kort na de taak.
 ? Welke vraag helpt je het meest om te leren?
-- "Fix alles"
+- "Los alle fouten in één keer op"
 - "Welke bibliotheek kan dit voor mij oplossen?"
-+ "Waarom deze aanpak en niet een andere?"
-- "Maak het korter"
++ "Waarom deze aanpak?"
+- "Maak deze code zo kort mogelijk"
 ! Vragen naar het waarom houdt jouw denkwerk erin.
 ? Alle tests zijn groen, maar de agent paste een test aan. Wat doe je?
-- Meteen live zetten
+- Meteen live zetten, want alles is groen
 - De wijziging goedkeuren, want de agent kent de code het best
-- Alle tests verwijderen
-+ Nakijken of de test nog het juiste gedrag eist
+- Alle tests verwijderen en opnieuw beginnen
++ Nakijken of de test nog klopt
 ! Een test aanpassen kan terecht zijn, maar kan ook het probleem verstoppen.
 ? Je voorspelt eerst de uitvoer en voert dan pas uit. Waarom?
-+ Zo ontdek je waar je begrip niet klopt
++ Zo zie je waar je begrip faalt
 - Dan weet je zeker dat er geen fouten meer in zitten
-- Dat is verplicht in Python
-- Dan heb je geen tests nodig
+- Dat is in Python verplicht voor elke functie
+- Dan heb je geen tests meer nodig
 ! Een verkeerde voorspelling is precies het moment waarop je iets leert.
 ? Welk stuk AI-code lees je zeker zelf?
-- De kleur van een knop
-+ De controle van rechten bij betalingen
-- Een tekst in de voettekst
+- De kleur en de grootte van een knop
++ De controle van rechten
+- Een tekst in de voettekst van de site
 - De teksten die op de betaalpagina verschijnen
 ! Kijk naar risico: rechten, geld, data en foutafhandeling.
 # les 15
@@ -76,8 +76,8 @@
 ? Je zoekt op ordercode "BX-4471". Wat is meestal sterk?
 + Zoeken op exacte woorden
 - Alleen zoeken op betekenis
-- Zoeken op tekstlengte
-- Een hogere temperatuur
+- Zoeken op de lengte van de tekst
+- Een hogere temperatuur instellen
 ! Codes hebben geen betekenis die een embedding goed vangt.
 ? Waar regel je dat iemand alleen eigen documenten ziet?
 - In de laatste zin van de prompt
@@ -87,16 +87,16 @@
 ! Wat niet in de context komt, kan niet uitlekken via het antwoord.
 ? Je hebt één handboek van 15 pagina's. Wat probeer je eerst?
 - Een zoeksysteem dat het handboek in kleine stukken knipt
-- Een eigen model trainen
-+ Het hele handboek in de context zetten
-- Een agent per pagina
+- Een eigen model trainen op het handboek
++ Het hele handboek meegeven
+- Een aparte agent per pagina inzetten
 ! Begin simpel. Zoeken is nodig als het te groot, te duur of te onnauwkeurig wordt.
 # les 16
 ? Wat doe je met een echte fout van een gebruiker?
 - Vergeten zodra hij opgelost is
 - De prompt aanvullen met precies dit ene geval
-- Uit de statistiek halen
-+ Er een nieuwe testtaak van maken
+- Uit de statistiek halen, want hij is opgelost
++ Er een testtaak van maken
 ! Zo komt dezelfde fout niet ongemerkt terug.
 ? De testscore is 95%, maar in het echt gaat het slecht. Wat is een waarschijnlijke oorzaak?
 + De testset lijkt niet op het echte gebruik
@@ -106,12 +106,12 @@
 ! Voeg echte, geanonimiseerde gevallen toe.
 ? Wat doe je terwijl iemand je product voor het eerst probeert?
 - Elke knop uitleggen
-+ Zwijgen en noteren waar die persoon stopt
++ Zwijgen en noteren
 - Af en toe helpen, zodat die persoon het einde haalt
 - Vragen of het mooi is
 ! Je zit er later ook niet naast. Gedrag zegt meer dan een compliment.
 ? Wat bewaar je om later een fout te kunnen onderzoeken?
-- Alle gesprekken met naam en e-mailadres, zodat je iedereen later kunt terugvinden
+- Alle gesprekken met naam en e-mailadres
 - Niets
 + Versie, tijd, kosten en uitkomst, met zo weinig mogelijk persoonsgegevens
 - Alleen het aantal bezoekers
@@ -137,7 +137,7 @@
 ! 1×3 + 2×4 = 11.
 ? "Ik heb betaald" en "ik heb niet betaald" liggen dicht bij elkaar. Wat betekent dat?
 - Beide zijn waar
-- De twee zinnen betekenen voor het model hetzelfde, dus het zal ze altijd verwisselen
+- Het model zal ze altijd verwisselen
 - Ze betekenen hetzelfde
 + Ze gaan over hetzelfde onderwerp, maar dichtbij is niet hetzelfde als gelijk
 ! Zoeken op betekenis vindt verwante tekst. Lezen blijft nodig.
@@ -155,9 +155,9 @@
 ! Lineaire stappen na elkaar zijn samen gewoon weer één lineaire stap.
 # les 18
 ? Wat doet softmax?
-- Het maakt tekst zachter
-- Het kiest het langste woord
-+ Het maakt van scores kansen die samen 1 zijn
+- Het maakt de tekst zachter van toon
+- Het kiest altijd het langste woord
++ Het maakt van scores kansen
 - Het kiest de hoogste score en zet alle andere kansen op nul
 ! Hogere scores krijgen een grotere kans, en alles telt op tot 1.
 ? Wat doet een lagere temperatuur?
@@ -211,9 +211,9 @@
 ! Het onthield de voorbeelden, maar leerde te weinig wat algemeen geldt.
 ? Je vertelt een chatbot je naam. Wat gebeurt er met zijn gewichten tijdens het gesprek?
 - Ze worden bijgewerkt zodra het gesprek is afgesloten
-- Ze worden gewist
-- Ze verdubbelen
-+ Niets, je naam staat alleen in de context
+- Ze worden gewist zodra je een naam noemt
+- Ze verdubbelen om ruimte te maken
++ Niets, ze blijven gelijk
 ! Sommige apps hebben een apart geheugen. Dat is opgeslagen tekst, geen training tijdens het gesprek.
 # les 20
 ? Wat doet attention?
@@ -225,14 +225,14 @@
 ? Waarvoor dient het masker in een taalmodel dat het volgende token voorspelt?
 - Om onbelangrijke woorden minder zwaar te laten tellen
 - Om korte woorden over te slaan
-+ Om niet naar toekomstige tokens te kijken
-- Om sneller te typen
++ Om niet vooruit te kijken
+- Om sneller tekst te kunnen typen
 ! Anders zou het model bij training het antwoord al zien.
 ? Wat gebeurt er met de values?
-- Ze worden weggegooid
+- Ze worden weggegooid na de softmax
 - De value met het hoogste gewicht wordt gekozen, de rest valt weg
-- Alleen de grootste blijft over
-+ Er wordt een gewogen gemiddelde van genomen
+- Alleen de eerste en laatste value blijven over
++ Er komt een gewogen som van
 ! De gewichten komen uit softmax over de vergelijking van query en key.
 ? In de basisvorm van attention wordt de tekst 2 keer zo lang. Hoeveel vergelijkingen zijn er ongeveer?
 + 4 keer zoveel
@@ -251,7 +251,7 @@
 - Er zijn te weinig kleuren
 - De test duurt te lang
 + Het model kan de patiënt herkennen in plaats van de ziekte
-- Er zijn te weinig verschillende foto's, dus de score wordt vanzelf te laag
+- De score wordt vanzelf te laag
 ! Splits per patiënt, zodat de test echt nieuwe mensen bevat.
 ? 1% van de betalingen is fraude. Een model zegt altijd "geen fraude". Wat klopt?
 - Recall is 99%
@@ -279,7 +279,7 @@
 ! Zo lijkt de test op het echte gebruik: je kent de toekomst niet.
 # les 22
 ? Je lokale score stijgt niet, maar je openbare Kaggle-score wel een beetje. Wat doe je?
-- De wijziging behouden, want de openbare ranglijst gebruikt de echte testdata van de wedstrijd
+- De wijziging behouden, want de ranglijst is echt
 - Je lokale validatie weggooien
 - 100 willekeurige varianten insturen
 + Voorzichtig zijn, want het kan toeval op een deel van de testdata zijn
@@ -304,7 +304,7 @@
 ! Je ziet welk idee je miste, terwijl je de data nog kent.
 ? Wat bewijst een hoge Kaggle-rang vooral?
 - Dat je elk AI-product kunt verkopen
-- Dat je AI-producten kunt bouwen waar bedrijven graag voor betalen
+- Dat bedrijven graag voor je AI-werk betalen
 - Dat je nooit fouten maakt
 + Dat je sterk bent in voorspellen met data en eerlijk valideren
 ! Het is openbaar en meetbaar, maar het is één soort vaardigheid.
@@ -317,9 +317,9 @@
 ! Je begrijpt het probleem dan echt en kunt het namaken.
 ? AI schreef een oplossing die je niet kunt uitleggen. Wat doe je?
 - Insturen en erbij zetten dat je het zelf niet helemaal begrijpt
-- Insturen onder een andere naam
-+ Niet insturen tot je elke regel begrijpt
-- De omschrijving weglaten
+- Insturen onder een andere naam, dan valt het niet op
++ Niet insturen tot je het begrijpt
+- De omschrijving weglaten, zodat niemand ernaar vraagt
 ! Je legt anders jouw werk bij een vrijwilliger.
 ? Wat doe je voor een grote wijziging?
 - Alles bouwen en verrassen
@@ -342,7 +342,7 @@
 # les 24
 ? Welke niche is het meest kansrijk?
 - "AI voor iedereen"
-- Een vak dat snel groeit, waar je nog niemand kent en waar veel over gepost wordt
+- Een snelgroeiend vak waar je nog niemand kent
 + Een vak dat je kent, met dure fouten en mensen die je kunt spreken
 - Een vak waar niemand een probleem heeft
 ! Kennis, een duur probleem en toegang tot mensen versterken elkaar.
