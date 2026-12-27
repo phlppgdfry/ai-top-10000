@@ -1,0 +1,23 @@
+[
+{"groep":"Eerst doen","items":[
+{"naam":"Prompting best practices","van":"Anthropic","url":"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices","waarom":"De basisgids voor heldere opdrachten, tools en agents.","fase":1},
+{"naam":"Gids voor Claude Opus 5.6","van":"Anthropic","url":"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6","waarom":"Wat dit model anders doet. Vooral voor wie de API gebruikt.","fase":1},
+{"naam":"Best practices voor Claude Code","van":"Anthropic","url":"https://code.claude.com/docs/en/best-practices","waarom":"Controles, regels, hooks en kosten.","fase":4},
+{"naam":"Elements of AI","van":"Universiteit van Helsinki en MinnaLearn","url":"https://www.elementsofai.com/","waarom":"Gratis start zonder moeilijke wiskunde.","fase":1}]},
+{"groep":"Meten en bouwen","items":[
+{"naam":"Demystifying evals for AI agents","van":"Anthropic","url":"https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents","waarom":"Van nul naar een testset die je vertrouwt.","fase":2},
+{"naam":"LLM evals: veelgestelde vragen","van":"Hamel Husain","url":"https://hamel.dev/blog/posts/evals-faq/","waarom":"Heel praktisch over foutanalyse.","fase":2},
+{"naam":"Building effective agents","van":"Anthropic","url":"https://www.anthropic.com/engineering/building-effective-agents","waarom":"De vijf patronen. Uit 2024, dus tools kunnen anders zijn.","fase":3},
+{"naam":"Context engineering","van":"Anthropic","url":"https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents","waarom":"Wat je wel en niet in de context zet.","fase":3},
+{"naam":"Agents Course","van":"Hugging Face","url":"https://huggingface.co/learn/agents-course","waarom":"Gratis cursus, ongeveer 3 à 4 uur per hoofdstuk.","fase":3},
+{"naam":"OWASP Top 10 voor LLM","van":"OWASP","url":"https://owasp.org/www-project-top-10-for-large-language-model-applications/","waarom":"Startpunt voor bekende veiligheidsrisico's.","fase":3}]},
+{"groep":"Diep begrijpen","items":[
+{"naam":"Neural networks: zero to hero","van":"Andrej Karpathy","url":"https://karpathy.ai/zero-to-hero.html","waarom":"Bouw alles zelf, tot en met een kleine GPT.","fase":5},
+{"naam":"Practical Deep Learning","van":"fast.ai","url":"https://course.fast.ai/","waarom":"9 gratis lessen van ongeveer 90 minuten. Vraagt programmeerervaring.","fase":5},
+{"naam":"LLM Course","van":"Hugging Face","url":"https://huggingface.co/learn/llm-course","waarom":"Gratis en grondig. Vraagt goede Python-kennis.","fase":5},
+{"naam":"3Blue1Brown","van":"Grant Sanderson","url":"https://www.3blue1brown.com/","waarom":"Wiskunde met beelden die blijven hangen.","fase":5},
+{"naam":"Kaggle Learn","van":"Kaggle","url":"https://www.kaggle.com/learn","waarom":"Korte praktijklessen voor je eerste wedstrijd.","fase":6}]},
+{"groep":"Bijblijven","items":[
+{"naam":"Blog van Simon Willison","van":"Simon Willison","url":"https://simonwillison.net/","waarom":"Bijna dagelijks, praktisch en kritisch.","fase":6},
+{"naam":"AI Engineering Skills Map","van":"Andrew Ng","url":"https://www.deeplearning.ai/the-batch/the-ai-engineering-skills-map","waarom":"Welke vaardigheden tellen, op basis van vacatures en gesprekken.","fase":2}]}
+]

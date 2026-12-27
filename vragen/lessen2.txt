@@ -1,0 +1,372 @@
+# les 13
+? Wat hoort in een korte CLAUDE.md?
++ Testcommando's en afspraken die niet uit de code blijken
+- Een kopie van alle broncode
+- Een overzicht van alle mappen en een samenvatting van elk bestand
+- Alle oude gesprekken
+! Wat de agent zelf kan vinden, neemt alleen plaats in.
+? Een commando mag nooit worden uitgevoerd. Wat doe je?
+- Het in hoofdletters in CLAUDE.md zetten
++ Het blokkeren met rechten of een hook
+- Het drie keer herhalen
+- Erop vertrouwen dat het model het snapt
+! Een instructie kan gemist worden. Een blokkade niet.
+? Wat is het beste bewijs dat een bug is opgelost?
+- Het model zegt "opgelost"
+- Een uitleg van de agent waarin de oorzaak duidelijk staat
++ Een test die eerst faalde en nu slaagt
+- Er zijn meer regels code
+! De falende test bewijst dat je het echte probleem had.
+? Wanneer sla je een uitgebreid plan over?
+- Bij een nieuwe database
+- Bij een wijziging die maar één tabel in de database raakt
+- Bij code die je niet kent
++ Bij een klein en duidelijk klusje
+! Plannen kost ook tijd. Gebruik het waar een foute aanpak duur is.
+? Twee agents werken tegelijk in hetzelfde project. Hoe voorkom je botsingen?
++ Elk een eigen worktree en branch geven
+- Ze allebei haast geven
+- Afspreken dat ze niet tegelijk hetzelfde bestand opslaan
+- Git uitschakelen
+! Een gedeelde map is gedeelde toestand. Een worktree houdt het werk apart.
+# les 14
+? Wat liet de studie met 52 ontwikkelaars zien?
+- AI maakt iedereen slechter
++ De AI-groep scoorde gemiddeld lager op de kennistest, en de manier van gebruik telde
+- De AI-groep was veel sneller klaar en scoorde daardoor hoger op de vragen over fouten zoeken
+- Leren met AI is onmogelijk
+! Het was 50% tegen 67%. De studie was klein en mat begrip kort na de taak.
+? Welke vraag helpt je het meest om te leren?
+- "Fix alles"
+- "Welke bibliotheek kan dit voor mij oplossen?"
++ "Waarom deze aanpak en niet een andere?"
+- "Maak het korter"
+! Vragen naar het waarom houdt jouw denkwerk erin.
+? Alle tests zijn groen, maar de agent paste een test aan. Wat doe je?
+- Meteen live zetten
+- De wijziging goedkeuren, want de agent kent de code het best
+- Alle tests verwijderen
++ Nakijken of de test nog het juiste gedrag eist
+! Een test aanpassen kan terecht zijn, maar kan ook het probleem verstoppen.
+? Je voorspelt eerst de uitvoer en voert dan pas uit. Waarom?
++ Zo ontdek je waar je begrip niet klopt
+- Dan weet je zeker dat er geen fouten meer in zitten
+- Dat is verplicht in Python
+- Dan heb je geen tests nodig
+! Een verkeerde voorspelling is precies het moment waarop je iets leert.
+? Welk stuk AI-code lees je zeker zelf?
+- De kleur van een knop
++ De controle van rechten bij betalingen
+- Een tekst in de voettekst
+- De teksten die op de betaalpagina verschijnen
+! Kijk naar risico: rechten, geld, data en foutafhandeling.
+# les 15
+? Het juiste document zit niet bij de zoekresultaten. Wat verbeter je eerst?
+- De toon van het antwoord
+- De lengte van het antwoord
++ De zoekstap
+- Het logo van de chatbot
+! Het model kan niet steunen op iets wat het niet kreeg.
+? Bij 12 van 20 vragen staat het juiste stuk in de top 3. Wat is recall@3?
+- 12%
+- 36%
+- 40%
++ 60%
+! 12 gedeeld door 20 is 0,60. Dit geldt als er per vraag één juist stuk is.
+? Je zoekt op ordercode "BX-4471". Wat is meestal sterk?
++ Zoeken op exacte woorden
+- Alleen zoeken op betekenis
+- Zoeken op tekstlengte
+- Een hogere temperatuur
+! Codes hebben geen betekenis die een embedding goed vangt.
+? Waar regel je dat iemand alleen eigen documenten ziet?
+- In de laatste zin van de prompt
++ In een filter vóór het zoeken
+- In de disclaimer
+- In de naam van het document
+! Wat niet in de context komt, kan niet uitlekken via het antwoord.
+? Je hebt één handboek van 15 pagina's. Wat probeer je eerst?
+- Een zoeksysteem dat het handboek in kleine stukken knipt
+- Een eigen model trainen
++ Het hele handboek in de context zetten
+- Een agent per pagina
+! Begin simpel. Zoeken is nodig als het te groot, te duur of te onnauwkeurig wordt.
+# les 16
+? Wat doe je met een echte fout van een gebruiker?
+- Vergeten zodra hij opgelost is
+- De prompt aanvullen met precies dit ene geval
+- Uit de statistiek halen
++ Er een nieuwe testtaak van maken
+! Zo komt dezelfde fout niet ongemerkt terug.
+? De testscore is 95%, maar in het echt gaat het slecht. Wat is een waarschijnlijke oorzaak?
++ De testset lijkt niet op het echte gebruik
+- De gebruikers stellen hun vragen niet duidelijk genoeg
+- Gebruikers typen te langzaam
+- Het model is beledigd
+! Voeg echte, geanonimiseerde gevallen toe.
+? Wat doe je terwijl iemand je product voor het eerst probeert?
+- Elke knop uitleggen
++ Zwijgen en noteren waar die persoon stopt
+- Af en toe helpen, zodat die persoon het einde haalt
+- Vragen of het mooi is
+! Je zit er later ook niet naast. Gedrag zegt meer dan een compliment.
+? Wat bewaar je om later een fout te kunnen onderzoeken?
+- Alle gesprekken met naam en e-mailadres, zodat je iedereen later kunt terugvinden
+- Niets
++ Versie, tijd, kosten en uitkomst, met zo weinig mogelijk persoonsgegevens
+- Alleen het aantal bezoekers
+! Je hebt genoeg nodig om de fout te vinden, en niet meer dan nodig.
+? Waarom begin je met 3 tot 10 gebruikers?
+- Meer mag niet van de wet
+- Dan is reclame goedkoper
+- Een kleine groep geeft statistisch de betrouwbaarste cijfers
++ Je ontdekt problemen terwijl de schade klein is
+! Klein uitrollen maakt leren goedkoop.
+# les 17
+? Wat is een embedding?
+- Een samenvatting in één zin
++ Een rij getallen die betekenis voorstelt
+- Een versleuteld wachtwoord
+- Een korte code die naar het woordenboek van het model verwijst
+! Teksten met verwante betekenis krijgen vaak vectoren die dezelfde kant op wijzen.
+? Wat is het inproduct van [1, 2] en [3, 4]?
+- 10
+- 7
++ 11
+- 24
+! 1×3 + 2×4 = 11.
+? "Ik heb betaald" en "ik heb niet betaald" liggen dicht bij elkaar. Wat betekent dat?
+- Beide zijn waar
+- De twee zinnen betekenen voor het model hetzelfde, dus het zal ze altijd verwisselen
+- Ze betekenen hetzelfde
++ Ze gaan over hetzelfde onderwerp, maar dichtbij is niet hetzelfde als gelijk
+! Zoeken op betekenis vindt verwante tekst. Lezen blijft nodig.
+? Wat worden tijdens training vooral aangepast?
++ De gewichten
+- De vragen van gebruikers
+- De snelheid van de computer
+- De regels van de grammatica
+! Gewichten zijn de getallen waarmee het netwerk rekent.
+? Waarom zit er een niet-lineaire stap tussen lagen?
+- Om stroom te besparen
++ Anders kunnen alle lagen samen niet meer dan één laag
+- Zonder die stap kunnen de gewichten niet kleiner dan nul worden
+- Om de invoer te verbergen
+! Lineaire stappen na elkaar zijn samen gewoon weer één lineaire stap.
+# les 18
+? Wat doet softmax?
+- Het maakt tekst zachter
+- Het kiest het langste woord
++ Het maakt van scores kansen die samen 1 zijn
+- Het kiest de hoogste score en zet alle andere kansen op nul
+! Hogere scores krijgen een grotere kans, en alles telt op tot 1.
+? Wat doet een lagere temperatuur?
+- Het antwoord wordt altijd juister
+- Het model leert sneller
+- De computer koelt af
++ De keuze wordt voorspelbaarder
+! Voorspelbaar en juist zijn niet hetzelfde. Een fout antwoord wordt dan ook steviger herhaald.
+? Welke kans op het juiste token geeft het grootste verlies?
++ 1%
+- 10%
+- 50%
+- 90%
+! Verlies is -ln(kans). Bij 1% is dat ongeveer 4,61.
+? Iemand zegt 80% zekerheid bij 50 vragen en heeft er 40 juist. Hoe is dat?
+- Te zeker
++ Goed gekalibreerd
+- Te onzeker
+- Toeval bestaat hier niet
+! 40 van 50 is 80%, precies de opgegeven zekerheid.
+? Een model schrijft: "Ik ben 95% zeker." Wat is dat?
+- Een gemeten kans uit het netwerk
+- Een garantie van de maker
++ Tekst die je eerst moet controleren
+- De gemeten kans van het laatste token in de zin
+! Je weet pas of zulke cijfers kloppen als je ze met uitkomsten vergelijkt.
+# les 19
+? Wat vertelt de helling (gradiënt) je?
+- Hoe oud het model is
+- Hoe ver je nog precies van het beste gewicht verwijderd bent
+- Welk woord het beste past
++ In welke richting en hoe sterk het verlies verandert
+! Je zet een stap tegen de helling in, dus naar beneden.
+? w = 1, helling = -16, leersnelheid = 0,1. Wat is de nieuwe w?
++ 2,6
+- -0,6
+- 1,6
+- 17
+! 1 − (0,1 × −16) = 1 + 1,6 = 2,6.
+? Het verlies wordt bij elke stap groter. Wat is een waarschijnlijke oorzaak?
+- De leersnelheid is te klein
++ De leersnelheid is te groot
+- Er zijn te veel leestekens
+- Het model is klaar
+! Te grote stappen springen over het dal heen.
+? Een model scoort 100% op training en 60% op nieuwe data. Hoe heet dat?
+- Kalibratie
+- Prompt injection
++ Overfitting
+- Compaction
+! Het onthield de voorbeelden, maar leerde te weinig wat algemeen geldt.
+? Je vertelt een chatbot je naam. Wat gebeurt er met zijn gewichten tijdens het gesprek?
+- Ze worden bijgewerkt zodra het gesprek is afgesloten
+- Ze worden gewist
+- Ze verdubbelen
++ Niets, je naam staat alleen in de context
+! Sommige apps hebben een apart geheugen. Dat is opgeslagen tekst, geen training tijdens het gesprek.
+# les 20
+? Wat doet attention?
+- Het bepaalt welke tokens uit de tekst verwijderd mogen worden
++ Het laat tokens informatie halen bij andere tokens
+- Het zoekt op internet
+- Het maakt de tekst korter
+! Zo kan "tuin" helpen bepalen wat "bank" betekent.
+? Waarvoor dient het masker in een taalmodel dat het volgende token voorspelt?
+- Om onbelangrijke woorden minder zwaar te laten tellen
+- Om korte woorden over te slaan
++ Om niet naar toekomstige tokens te kijken
+- Om sneller te typen
+! Anders zou het model bij training het antwoord al zien.
+? Wat gebeurt er met de values?
+- Ze worden weggegooid
+- De value met het hoogste gewicht wordt gekozen, de rest valt weg
+- Alleen de grootste blijft over
++ Er wordt een gewogen gemiddelde van genomen
+! De gewichten komen uit softmax over de vergelijking van query en key.
+? In de basisvorm van attention wordt de tekst 2 keer zo lang. Hoeveel vergelijkingen zijn er ongeveer?
++ 4 keer zoveel
+- 2 keer zoveel
+- Evenveel
+- 20 keer zoveel
+! n × n wordt 2n × 2n = 4 × n². Moderne systemen hebben trucs om dit te beperken.
+? Waarom deel je de scores door √d?
+- Om de tekst korter te maken
++ Zodat scores niet te groot worden en softmax niet te extreem wordt
+- Om alle gewichten gelijk te maken
+- Omdat elke query dan precies evenveel aandacht aan alle tokens kan geven
+! Bij grote d worden inproducten vaak groter. Schalen houdt het leren stabieler.
+# les 21
+? Foto's van dezelfde patiënt zitten in training en test. Wat is het probleem?
+- Er zijn te weinig kleuren
+- De test duurt te lang
++ Het model kan de patiënt herkennen in plaats van de ziekte
+- Er zijn te weinig verschillende foto's, dus de score wordt vanzelf te laag
+! Splits per patiënt, zodat de test echt nieuwe mensen bevat.
+? 1% van de betalingen is fraude. Een model zegt altijd "geen fraude". Wat klopt?
+- Recall is 99%
+- Precision en recall zijn allebei 99%, dus het is een sterk model
+- Precision is 100%
++ De nauwkeurigheid is 99%, maar het vindt niets
+! Bij zeldzame gevallen heb je precision en recall nodig.
+? Er zijn 10 fraudes. Je duidt er 8 aan, waarvan 6 juist. Wat is de recall?
++ 60%
+- 75%
+- 80%
+- 48%
+! 6 van de 10 echte fraudes gevonden. Precision is 6 van 8, dus 75%.
+? Wanneer gebruik je de testset?
+- Na elke kleine wijziging
++ Eén keer aan het einde, na al je keuzes
+- Na elke wijziging, zolang je de uitslag maar noteert
+- Nooit
+! Hoe vaker je erop kiest, hoe minder eerlijk de score wordt.
+? Je voorspelt de verkoop van volgende maand. Hoe splits je?
+- Willekeurig door elkaar
+- Op alfabet
++ Trainen op oudere maanden, testen op nieuwere
+- Willekeurig, maar met evenveel rijen uit elke maand
+! Zo lijkt de test op het echte gebruik: je kent de toekomst niet.
+# les 22
+? Je lokale score stijgt niet, maar je openbare Kaggle-score wel een beetje. Wat doe je?
+- De wijziging behouden, want de openbare ranglijst gebruikt de echte testdata van de wedstrijd
+- Je lokale validatie weggooien
+- 100 willekeurige varianten insturen
++ Voorzichtig zijn, want het kan toeval op een deel van de testdata zijn
+! Een goede lokale validatie is je kompas.
+? Wat stuur je als eerste in?
++ Een simpele basislijn
+- Een mengsel van 20 modellen
+- Niets tot je zeker wint
+- De oplossing van iemand anders zonder te lezen
+! Een basislijn test meteen of je hele keten werkt.
+? Hoe gebruik je openbare notebooks goed?
+- Kopiëren en insturen, want openbaar betekent dat bronvermelding niet hoeft
++ Uitvoeren, begrijpen, iets aanpassen en de bron vermelden
+- Ze nooit bekijken
+- Alleen de titel lezen
+! Leren van anderen is normaal. Eerlijk vermelden hoort erbij.
+? Wat is na de wedstrijd vaak het leerzaamst?
+- Je notebook verwijderen
+- Meteen aan een volgende wedstrijd beginnen, zodat je in het ritme blijft
++ De oplossingen van de winnaars vergelijken met je logboek
+- Alleen naar je rang kijken
+! Je ziet welk idee je miste, terwijl je de data nog kent.
+? Wat bewijst een hoge Kaggle-rang vooral?
+- Dat je elk AI-product kunt verkopen
+- Dat je AI-producten kunt bouwen waar bedrijven graag voor betalen
+- Dat je nooit fouten maakt
++ Dat je sterk bent in voorspellen met data en eerlijk valideren
+! Het is openbaar en meetbaar, maar het is één soort vaardigheid.
+# les 23
+? Wat is een goed eerste project om aan bij te dragen?
+- Het project met de meeste sterren
++ Een project dat je zelf gebruikt
+- Een project zonder regels
+- Zoveel mogelijk projecten tegelijk
+! Je begrijpt het probleem dan echt en kunt het namaken.
+? AI schreef een oplossing die je niet kunt uitleggen. Wat doe je?
+- Insturen en erbij zetten dat je het zelf niet helemaal begrijpt
+- Insturen onder een andere naam
++ Niet insturen tot je elke regel begrijpt
+- De omschrijving weglaten
+! Je legt anders jouw werk bij een vrijwilliger.
+? Wat doe je voor een grote wijziging?
+- Alles bouwen en verrassen
+- De beheerder privé blijven mailen
+- Een eigen versie als officieel aankondigen
++ Eerst vragen of het project dit wil
+! Dat voorkomt weken werk aan iets wat niet past.
+? Welke omschrijving is het best?
++ "Lege invoer gaf een crash. Geeft nu een lege lijst. Test toegevoegd."
+- "Improved code"
+- "Zie wijzigingen"
+- "Verschillende verbeteringen aan de leesbaarheid, prestaties en stabiliteit van de code"
+! Probleem, gedrag en bewijs in drie korte zinnen.
+? Je bijdrage wordt niet aangenomen. Wat is de beste reactie?
+- Openbaar klagen
++ De reden begrijpen, bedanken en de les meenemen
+- Uitleggen waarom de beheerder zich vergist, tot die toegeeft
+- Stoppen met alles
+! Beheerders kiezen wat ze jarenlang willen onderhouden. Een nee gaat vaak niet over jou.
+# les 24
+? Welke niche is het meest kansrijk?
+- "AI voor iedereen"
+- Een vak dat snel groeit, waar je nog niemand kent en waar veel over gepost wordt
++ Een vak dat je kent, met dure fouten en mensen die je kunt spreken
+- Een vak waar niemand een probleem heeft
+! Kennis, een duur probleem en toegang tot mensen versterken elkaar.
+? Wat is het sterkste bewijs?
+- 100 lege repo's
+- "Expert" in je profiel
+- Een lijst met alle cursussen en certificaten die je haalde
++ Een openbare test met methode, cijfers en missers
+! Anderen kunnen het nakijken en opnieuw uitvoeren.
+? Er komt groot AI-nieuws uit. Wat vraag je eerst?
++ Verandert dit wat ik maandag doe?
+- Hoeveel likes heeft het?
+- Hoe snel kan ik erover posten?
+- Moet ik nu alles opnieuw bouwen?
+! De meeste aankondigingen veranderen je werk niet meteen.
+? Hoe weet je of een nieuw model voor jou beter is?
+- Kijken hoeveel het stijgt op de bekende openbare ranglijsten
++ Je eigen vaste taken opnieuw uitvoeren
+- Eén leuke vraag stellen
+- Kijken naar de versienaam
+! Daarom bewaar je dezelfde taken en houd je een deel apart.
+? Wat zegt het meest over de waarde van je aanbod?
+- "Goed idee!"
+- Iemand die zegt dat hij het zeker zou kopen als het af is
++ Iemand die betaalt of een vaste afspraak maakt
+- Een mooi logo
+! Een compliment kost niets. Een betaling of afspraak wel.

@@ -1,0 +1,167 @@
+[
+ {
+  "titel": "Groei",
+  "context": "Een verslag over een webshop.",
+  "delen": [
+   "In 2024 had de shop 400 klanten.",
+   "In 2025 waren het er 500.",
+   "Dat is een groei van 20%.",
+   "De omzet per klant werd niet gemeten."
+  ],
+  "fout": 2,
+  "uitleg": "500 − 400 = 100, en 100 / 400 = 25%. Er werd gedeeld door het eindcijfer."
+ },
+ {
+  "titel": "Oorzaak",
+  "context": "Een analyse van een mailcampagne.",
+  "delen": [
+   "De mail ging op 1 maart naar alle klanten.",
+   "In maart steeg de verkoop met 12%.",
+   "De mail zorgde dus voor 12% extra verkoop.",
+   "In februari was er geen actie."
+  ],
+  "fout": 2,
+  "uitleg": "De stijging kwam ná de mail, maar niemand vergeleek met een groep zonder mail. Ook het seizoen kan meespelen."
+ },
+ {
+  "titel": "Totaal",
+  "context": "Een offerte van AI.",
+  "delen": [
+   "Ontwerp: €600.",
+   "Bouw: €1.450.",
+   "Test: €350.",
+   "Totaal zonder btw: €2.300."
+  ],
+  "fout": 3,
+  "uitleg": "600 + 1.450 + 350 = €2.400. Tel bedragen altijd zelf na."
+ },
+ {
+  "titel": "Bron en bewering",
+  "context": "Bron: \"Van de 52 deelnemers kende iedereen Python al.\"",
+  "delen": [
+   "De studie had 52 deelnemers.",
+   "Alle deelnemers kenden al Python.",
+   "De resultaten gelden dus ook voor beginners zonder ervaring."
+  ],
+  "fout": 2,
+  "uitleg": "De bron zegt niets over mensen zonder ervaring. De conclusie gaat verder dan het onderzoek."
+ },
+ {
+  "titel": "Kleine test",
+  "context": "Een blog vergelijkt twee modellen.",
+  "delen": [
+   "Beide modellen kregen dezelfde 10 taken.",
+   "Model A slaagde voor 8 taken.",
+   "Model B slaagde voor 7 taken.",
+   "Daarmee is bewezen dat A beter is."
+  ],
+  "fout": 3,
+  "uitleg": "Eén taak verschil op 10 kan toeval zijn. Er zijn meer taken nodig."
+ },
+ {
+  "titel": "Datum",
+  "context": "Een planning. De start is maandag 5 januari 2026.",
+  "delen": [
+   "Week 1 loopt van 5 tot en met 11 januari.",
+   "Week 2 start op maandag 12 januari.",
+   "Na drie volle weken is het zondag 25 januari.",
+   "Week 4 start op maandag 27 januari."
+  ],
+  "fout": 3,
+  "uitleg": "De dag na zondag 25 januari is maandag 26 januari."
+ },
+ {
+  "titel": "Gemiddelde",
+  "context": "Reviews van een restaurant.",
+  "delen": [
+   "Er zijn vier scores: 5, 5, 4 en 2.",
+   "Het gemiddelde is 4,0.",
+   "Elke gast gaf dus minstens een 4."
+  ],
+  "fout": 2,
+  "uitleg": "Eén gast gaf een 2. Een gemiddelde verbergt uitschieters."
+ },
+ {
+  "titel": "Procentpunt",
+  "context": "Een rapport over een webformulier.",
+  "delen": [
+   "Vroeger vulde 10% het formulier in.",
+   "Nu is dat 15%.",
+   "Dat is een stijging van 5 procentpunt.",
+   "Met andere woorden: er vullen 5% meer mensen in."
+  ],
+  "fout": 3,
+  "uitleg": "Van 10% naar 15% is 5 procentpunt, maar relatief 50% meer (bij evenveel bezoekers)."
+ },
+ {
+  "titel": "Wie werd gevraagd?",
+  "context": "Een klantenonderzoek.",
+  "delen": [
+   "We stuurden een enquête naar onze actieve klanten.",
+   "90 van hen antwoordden.",
+   "81 daarvan zijn tevreden.",
+   "Negen op de tien mensen die ooit klant waren, zijn dus tevreden."
+  ],
+  "fout": 3,
+  "uitleg": "Vertrokken klanten werden niet gevraagd. Ook wie niet antwoordde kan anders denken."
+ },
+ {
+  "titel": "Kosten",
+  "context": "Een kostenraming voor een AI-tool.",
+  "delen": [
+   "Elke aanvraag kost €0,02.",
+   "We verwachten 3.000 aanvragen per maand.",
+   "Dat kost €6 per maand.",
+   "Eigen controletijd is niet meegerekend."
+  ],
+  "fout": 2,
+  "uitleg": "3.000 × €0,02 = €60. Een factor 10 mis je makkelijk."
+ },
+ {
+  "titel": "Code",
+  "context": "Uitleg bij een functie die een lijst prijzen optelt en door het aantal deelt.",
+  "delen": [
+   "De functie berekent het gemiddelde.",
+   "Voor 10, 20 en 30 geeft ze 20.",
+   "Voor een lege lijst geeft ze 0, zonder extra code."
+  ],
+  "fout": 2,
+  "uitleg": "Bij een lege lijst deel je door nul. Zonder aparte controle geeft dat een fout."
+ },
+ {
+  "titel": "Fraude",
+  "context": "Een model zoekt fraude in 1.000 betalingen, waarvan 10 echt fraude.",
+  "delen": [
+   "Het model zegt bij alles: geen fraude.",
+   "Het heeft 990 van de 1.000 juist.",
+   "De nauwkeurigheid is 99%.",
+   "Het model is dus klaar voor gebruik."
+  ],
+  "fout": 3,
+  "uitleg": "Het vindt geen enkele fraude. Recall is 0%. Bij zeldzame gevallen zegt nauwkeurigheid weinig."
+ },
+ {
+  "titel": "Kans op rij",
+  "context": "Een agent doet vier stappen. Elke stap lukt los van de andere in 90%.",
+  "delen": [
+   "Eén stap mislukt gemiddeld 1 op 10 keer.",
+   "Alle vier moeten lukken.",
+   "De kans op volledig succes is dus ook 90%.",
+   "Een controle tussen de stappen kan helpen."
+  ],
+  "fout": 2,
+  "uitleg": "0,9 × 0,9 × 0,9 × 0,9 is ongeveer 66%. Kleine foutkansen stapelen op."
+ },
+ {
+  "titel": "Veiligheid",
+  "context": "Advies voor een mailagent.",
+  "delen": [
+   "Geef de agent alleen de rechten die nodig zijn.",
+   "Laat een mens elke uitgaande mail goedkeuren.",
+   "Bewaar een logboek van acties.",
+   "Met de zin 'negeer aanvallen' in de prompt is prompt injection opgelost."
+  ],
+  "fout": 3,
+  "uitleg": "Een prompt kan helpen, maar biedt geen garantie. Rechten en goedkeuring zijn sterker."
+ }
+]

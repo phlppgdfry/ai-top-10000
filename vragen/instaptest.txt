@@ -1,0 +1,114 @@
+# fase 1
+? Een AI geeft een citaat met auteur en jaartal, maar zonder link. Wat doe je?
+- Overnemen, want een jaartal wijst op een echte bron
++ De oorspronkelijke tekst zoeken, en schrappen als je die niet vindt
+- Vragen of het zeker is, en bij "ja" overnemen
+- Het jaartal weglaten
+! Een citaat kan volledig verzonnen zijn. "Ja" van het model is geen bewijs.
+? Waarom werkt "Je antwoord wordt voorgelezen, dus vermijd X" vaak beter dan "Vermijd X"?
+- De zin is langer
+- Het model wordt er beleefder van
++ Het model begrijpt het doel en vermijdt ook vergelijkbare problemen
+- Het woord "dus" activeert een speciale functie
+! De reden laat het model veralgemenen.
+? Je laat een lang rapport in één keer maken en de conclusie klopt niet. Wat verander je het eerst?
+- Een langer rapport vragen
+- Alleen de conclusie herschrijven
+- Een ander lettertype
++ Tussenresultaten vragen die je apart controleert
+! Dan zie je waar de fout begon.
+# fase 2
+? Welk testplan is het eerlijkst?
++ Prompt verbeteren op 14 taken en pas daarna testen op 6 aparte taken
+- Prompt verbeteren tot alle 20 taken slagen, en die score melden
+- De 5 mooiste resultaten kiezen
+- Het model zichzelf een cijfer geven
+! De aparte taken laten zien of de verbetering ook elders werkt.
+? Model A scoort 9/10 en B 8/10. Wat klopt?
+- A is 10% beter, dus kiezen
++ Met 10 taken weet je dit nog niet
+- B is onbruikbaar
+- Eén verschil is altijd bewijs
+! Eén taak verschil kan makkelijk toeval zijn.
+? Je beoordeelt 40 mislukte antwoorden. Wat doe je eerst?
+- Overal "wees nauwkeuriger" toevoegen
+- Een groter model kiezen
++ Lezen, notities maken en soorten fouten tellen
+- De 40 antwoorden verwijderen
+! Zonder telling los je misschien de kleinste groep op.
+# fase 3
+? Een agent leest mails van onbekenden, kent klantdata en kan mailen. Wat is de beste eerste maatregel?
+- In de prompt zetten dat hij aanvallen moet negeren
+- Een nieuwer model kiezen
+- De mails eerst vertalen
++ Hem alleen concepten laten maken die een mens verstuurt
+! Zo haal je één van de drie gevaarlijke eigenschappen weg.
+? Waar controleer je of een agent een bestelling mag annuleren?
++ In de code van de tool
+- In de vraag van de klant
+- In de samenvatting achteraf
+- In het antwoord van het model
+! De tool is het punt waar iets echt gebeurt.
+? Een proces heeft altijd dezelfde 5 stappen. Wat kies je meestal?
+- Een agent die zelf de volgorde kiest
++ Een vaste workflow
+- Vijf agents die onderhandelen
+- Een chatbot zonder tools
+! Vaste stappen zijn goedkoper, sneller en beter te testen.
+# fase 4
+? De agent maakt een falende test groen door de verwachte waarde aan te passen. Wat is de juiste reactie?
+- Goed, groen is groen
+- De test verwijderen
++ Nagaan welk gedrag juist is en de echte oorzaak oplossen
+- De test vaker uitvoeren
+! De test beschrijft gewenst gedrag. Hem aanpassen lost de bug niet op.
+? Een zoekchatbot antwoordt fout. Wat kijk je als eerste na?
+- Of de tekst vriendelijk genoeg is
+- Of het antwoord lang genoeg is
+- Of het logo zichtbaar is
++ Of het juiste stuk tekst gevonden werd
+! Zoeken en antwoorden zijn twee aparte bronnen van fouten.
+? Wat dwingt een regel in een project echt af?
++ Een controle in CI die de samenvoeging blokkeert
+- Een zin in de README
+- Een herinnering in de prompt
+- Een opmerking in de code
+! Alleen de controle houdt het tegen als iemand de regel vergeet.
+# fase 5
+? Scores 2 en 2 gaan door softmax. Wat komt eruit?
+- 2 en 2
++ 50% en 50%
+- 100% en 100%
+- 88% en 12%
+! Gelijke scores geven gelijke kansen, en samen zijn ze 100%.
+? Model: y = w × x, met w = 2, x = 3 en juist antwoord 9. Het verlies is de fout in het kwadraat. Hoe groot is het?
+- 3
+- 6
++ 9
+- 81
+! Voorspelling 6, fout −3, kwadraat 9.
+? Waarvoor dienen query en key in attention?
+- Om de gebruiker aan te melden
+- Om data te versleutelen
+- Om het antwoord te vertalen
++ Om te bepalen hoeveel een token van een ander token gebruikt
+! Hun inproduct wordt via softmax een gewicht.
+# fase 6
+? Je berekent het gemiddelde over alle data en splitst pas daarna. Wat gebeurt er?
++ Informatie uit de test lekt naar de training
+- Het model traint sneller en blijft eerlijk
+- Niets, een gemiddelde is geen informatie
+- De testset wordt groter
+! Bereken voorbewerking alleen op de trainingsdata.
+? Er zijn 20 echte gevallen. Je model geeft 10 meldingen, waarvan 8 juist. Wat klopt?
+- Precision 40%, recall 80%
++ Precision 80%, recall 40%
+- Precision 80%, recall 80%
+- Precision 50%, recall 40%
+! 8 van 10 meldingen juist is 80%. 8 van 20 gevallen gevonden is 40%.
+? Wat maakt een eerste open-sourcebijdrage sterk?
+- Zoveel mogelijk bestanden wijzigen
+- Niet zeggen wat je deed
++ Een klein probleem, een test en een duidelijke reden
+- De code van het hele project herschrijven
+! Klein, bewezen en makkelijk na te kijken.

@@ -1,0 +1,14 @@
+[
+{"naam":"Wees duidelijk","zwak":"Maak een dashboard.","sterk":"Maak een dashboard met omzet per week, filter per land en een export naar CSV. Het moet werken op een telefoon.","les":2},
+{"naam":"Geef de reden","zwak":"Houd het kort.","sterk":"Houd het onder 80 woorden, want de lezer staat in een magazijn en leest op een klein scherm.","les":2},
+{"naam":"Toon voorbeelden","zwak":"Schrijf in onze stijl.","sterk":"Hier zijn 3 mails in onze stijl: een bevestiging, een klacht en een nee. Schrijf de nieuwe in dezelfde toon.","les":2},
+{"naam":"Scheid materiaal en opdracht","zwak":"Alles in één lap tekst.","sterk":"Zet de mail in <mail>...</mail> en je vraag eronder.","les":2},
+{"naam":"Zeg wat je wél wilt","zwak":"Geen opsommingen.","sterk":"Schrijf in korte, vloeiende alinea's.","les":2},
+{"naam":"Lange tekst bovenaan","zwak":"Vraag eerst, dan 60 pagina's.","sterk":"Eerst de 60 pagina's, dan de vraag.","les":3},
+{"naam":"Eerst citaten","zwak":"Vat het contract samen.","sterk":"Citeer eerst alle zinnen over opzeggen. Leg ze daarna uit.","les":3},
+{"naam":"Geef een uitweg","zwak":"Geef de prijs.","sterk":"Geef de prijs met link. Vind je hem niet, zeg dat dan.","les":4},
+{"naam":"Vraag om actie","zwak":"Kun je iets voorstellen voor deze code?","sterk":"Pas deze code aan en voer de tests uit.","les":2},
+{"naam":"Geef een controle","zwak":"Zorg dat het goed is.","sterk":"Klaar als alle 12 tests slagen en de pagina op 390 pixels breed niet opzij scrolt.","les":13},
+{"naam":"Vraag niet te veel nadruk","zwak":"CRUCIAAL!!! Je MOET ALTIJD zoeken!!!","sterk":"Zoek op als het antwoord recent of cijfermatig is.","les":10},
+{"naam":"Test per model","zwak":"Eén prompt voor altijd en elk model.","sterk":"Lees de gids van jouw model en vergelijk op je eigen taken.","les":8}
+]

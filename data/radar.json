@@ -1,0 +1,83 @@
+{
+ "bijgewerkt": "2026-12-27",
+ "mislukt": [],
+ "items": [
+  {
+   "titel": "Quoting Sholto Douglas, Anthropic",
+   "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+   "datum": "2026-12-26",
+   "bron": "Simon Willison",
+   "soort": "Praktijk"
+  },
+  {
+   "titel": "Pelican brass band Christmas carols",
+   "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+   "datum": "2026-12-25",
+   "bron": "Simon Willison",
+   "soort": "Praktijk"
+  },
+  {
+   "titel": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+   "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+   "datum": "2026-12-25",
+   "bron": "Simon Willison",
+   "soort": "Praktijk"
+  },
+  {
+   "titel": "datasette-sparklines 0.1",
+   "url": "https://simonwillison.net/2026/Dec/25/datasette-sparklines/",
+   "datum": "2026-12-25",
+   "bron": "Simon Willison",
+   "soort": "Praktijk"
+  },
+  {
+   "titel": "v2.1.358",
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+   "datum": "2026-12-24",
+   "bron": "Claude Code",
+   "soort": "Tools"
+  },
+  {
+   "titel": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+   "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+   "datum": "2026-12-21",
+   "bron": "Hugging Face",
+   "soort": "Open modellen"
+  },
+  {
+   "titel": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+   "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+   "datum": "2026-12-21",
+   "bron": "Hugging Face",
+   "soort": "Open modellen"
+  },
+  {
+   "titel": "Animating worlds",
+   "url": "https://openai.com/index/animating-worlds",
+   "datum": "2026-12-23",
+   "bron": "OpenAI",
+   "soort": "Labs"
+  },
+  {
+   "titel": "A Sonnet for Another Machine",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+   "datum": "2026-12-23",
+   "bron": "OpenAI",
+   "soort": "Labs"
+  },
+  {
+   "titel": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "url": "https://openai.com/index/chatgpt-financial-services-updates",
+   "datum": "2026-12-22",
+   "bron": "OpenAI",
+   "soort": "Labs"
+  },
+  {
+   "titel": "70 of our most helpful tips and prompts of 2026",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+   "datum": "2026-12-21",
+   "bron": "Google AI",
+   "soort": "Labs"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "nr": 1,
+  "naam": "AI goed gebruiken",
+  "kort": "Gebruiken",
+  "belofte": "Je geeft heldere opdrachten en vindt fouten."
+ },
+ {
+  "nr": 2,
+  "naam": "AI meten",
+  "kort": "Meten",
+  "belofte": "Je bewijst wat werkt, met je eigen testset."
+ },
+ {
+  "nr": 3,
+  "naam": "Agents bouwen",
+  "kort": "Agents",
+  "belofte": "Je bouwt AI die taken uitvoert, binnen grenzen."
+ },
+ {
+  "nr": 4,
+  "naam": "Echte software maken",
+  "kort": "Software",
+  "belofte": "Je begrijpt je code en brengt haar naar gebruikers."
+ },
+ {
+  "nr": 5,
+  "naam": "Modellen begrijpen",
+  "kort": "Modellen",
+  "belofte": "Je kunt uitrekenen wat er in een model gebeurt."
+ },
+ {
+  "nr": 6,
+  "naam": "Meedoen op niveau",
+  "kort": "Niveau",
+  "belofte": "Je toont je werk waar vakmensen het beoordelen."
+ }
+]
