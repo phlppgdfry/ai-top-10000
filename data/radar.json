@@ -1,7 +1,14 @@
 {
- "bijgewerkt": "2026-12-27",
+ "bijgewerkt": "2026-12-28",
  "mislukt": [],
  "items": [
+  {
+   "titel": "Endings and Beginnings",
+   "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+   "datum": "2026-12-27",
+   "bron": "Simon Willison",
+   "soort": "Praktijk"
+  },
   {
    "titel": "Quoting Sholto Douglas, Anthropic",
    "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
@@ -13,13 +20,6 @@
    "titel": "Quoting Boris Cherny",
    "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
    "datum": "2026-12-23",
-   "bron": "Simon Willison",
-   "soort": "Praktijk"
-  },
-  {
-   "titel": "Quoting Artificial Analysis",
-   "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
-   "datum": "2026-12-21",
    "bron": "Simon Willison",
    "soort": "Praktijk"
   },
